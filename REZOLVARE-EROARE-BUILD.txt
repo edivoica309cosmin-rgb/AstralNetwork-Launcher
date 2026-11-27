@@ -1,0 +1,37 @@
+ASTRALNETWORK LAUNCHER v1.3.5 - REPARARE BUILD WINDOWS
+===================================================
+
+EROARE IN LOG:
+Cannot create symbolic link : A required privilege is not held by the client
+...winCodeSign...darwin...libcrypto.dylib / libssl.dylib
+
+CAUZA
+Electron Builder 25.1.8 incearca sa extraga un fisier 7z cu legaturi
+simbolice macOS pe Windows. Windows poate refuza extragerea. Aceasta
+nu este o eroare din interfata launcherului sau din Minecraft.
+
+REZOLVAREA AUTOMATA (RECOMANDATA)
+1. Extrage integral acest ZIP nou intr-un folder separat.
+2. Ruleaza CONSTRUIESTE-EXE.bat (pe Windows 10/11, cu internet).
+3. Scriptul REPARA-WIN-CODESIGN.ps1 descarca arhiva Source ZIP
+   oficiala de pe GitHub, o extrage fara symlink-uri si completeaza
+   cache-ul local pentru electron-builder.
+4. Instalatorul va fi in folderul dist, daca toate etapele reusesc:
+   AstralNetwork-Launcher-1.3.5-Setup.exe
+
+ALTERNATIVA DACA GHITHUB ESTE BLOCAT SAU REPARAREA AUTOMATA ESUEAZA
+Activeaza Developer Mode din Windows Settings > For developers
+(apoi ruleaza din nou CONSTRUIESTE-EXE.bat). Nu dezactiva Windows Defender.
+
+NOTA
+- Toate cele 60 de teste automate trecusera deja in logul anterior.
+- Aceasta editie schimba doar repararea build-ului, NU designul.
+- Instalatorul rezultat NU este semnat digital si poate afisa
+  avertizari SmartScreen.
+- Nu publica pana nu verifici loginul, instalarea si lansarea Minecraft.
+- npm a raportat 22 de vulnerabilitati in dependinte: auditeaza-le
+  si actualizeaza-le in mod controlat, fara npm audit fix --force.
+
+Referinte:
+https://github.com/electron-userland/electron-builder/issues/8149
+https://github.com/electron-userland/electron-builder-binaries/releases/tag/winCodeSign-2.6.0

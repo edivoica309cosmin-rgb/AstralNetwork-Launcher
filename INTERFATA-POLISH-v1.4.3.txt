@@ -1,0 +1,7 @@
+AstralNetwork Launcher v1.4.3 – Branding & Astral Core
+
+1. Numele AstralNetwork din bara de sus folosește kerning și spațiere consistentă; litera finală k nu mai este tăiată de regulile vechi de overflow.
+2. Panoul inferior stâng a fost reproiectat ca Astral Core, cu statusul real al aplicației curente (nu al serverului Minecraft), ilustrație compactă și versiunea launcherului.
+3. Pe ferestre înguste, cardul devine emblemă compactă.
+4. Java Auto, Minecraft, profilurile, Discord RPC, performanța și interfața Acasă rămân neschimbate.
+5. Recompilare: CONSTRUIESTE-EXE.bat. Verificare Windows după build.

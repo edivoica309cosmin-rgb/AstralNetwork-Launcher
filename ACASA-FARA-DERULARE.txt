@@ -1,0 +1,20 @@
+ASTRALNETWORK LAUNCHER v1.4.0 — HOME / NO SCROLL FIX
+
+Modificari:
+ - Pagina "Acasă" nu mai are bara de derulare din centrul aplicatiei.
+ - Hero, noutatile (toate cele 3 carduri) si cardul serverului se redimensioneaza ca sa incapa simultan.
+ - Butonul Performance Mode este aliniat in partea de jos a hero-ului.
+ - Textul meniului lateral "Performanță" este aliniat la latimi medii.
+ - Restul paginilor (Versiuni, Performanta, Aspect etc.) isi pastreaza derularea normala.
+ - Nu am modificat sistemele Java/Minecraft, conturile sau auto-update.
+
+Instalare / Compilare Windows:
+ 1. Extrage arhiva intr-un folder nou.
+ 2. Ruleaza CONSTRUIESTE-EXE.bat.
+ 3. La compilare reusita, gasesti setup-ul EXE in folderul dist.
+
+Validari:
+ - npm run verify: 73/73 teste reusite.
+ - Previzualizat Chromium la 800x600, 990x620, 1024x720, 1200x540, 1200x660, 1366x768.
+ - Home nu are overflow pe verticala la dimensiunile de mai sus.
+ - Compilarea efectiva pe Windows necesita verificare pe PC.

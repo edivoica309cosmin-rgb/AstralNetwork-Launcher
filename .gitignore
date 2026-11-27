@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Regenerated npm lock bookkeeping
+.astral-npm-lock-v2
+package-lock.anterior.json

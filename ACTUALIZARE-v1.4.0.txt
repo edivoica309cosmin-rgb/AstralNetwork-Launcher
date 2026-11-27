@@ -1,0 +1,23 @@
+ASTRALNETWORK LAUNCHER v1.4.0 — PERFORMANCE MODE + GAMING PREMIUM
+
+BAZA STABILA: v1.3.5 JAVA EPERM FIX (nu am înlocuit sistemele Minecraft sau instalarea Java).
+
+PERFORMANTA:
+- Panou nou „Performanță” în navigare.
+- Monitor hardware Windows: RAM total/liber, fire CPU (sondare doar cât pagina e deschisă).
+- Preseturi Low, Balanced, High, Custom care aleg cantitatea RAM pentru următoarea pornire.
+- Recomandare orientativă pentru PC cu 4 GB; limita RAM rămâne protejată de funcția existentă safeGameMemory.
+- Custom păstrează setarea de RAM din v1.3.5, fără schimbări automate pentru utilizatorii existenți.
+- Moduri opționale Sodium / Lithium / FerriteCore / Embeddium: verificare Modrinth după versiune și loader, instalare numai după click. Dependențele se instalează prin sistemul existent. Internet necesar.
+
+ASPECT:
+- Pagina „Aspect” cu teme Astral Original, Nebula Pulse, Midnight.
+- Efect ambiental opțional, implicit dezactivat, și reducere animații.
+- Teme / preferințe salvate în launcher-settings.json (aceeași locație, fără migrare distructivă).
+- Se respectă setarea Reduce motion din sistem.
+- Interfața existentă păstrată; resursele Java și Minecraft nu sunt modificate.
+
+TESTARE:
+- Rulează CONSTRUIESTE-EXE.bat pe Windows. Installerul este generat în dist/.
+- Rulează npm run verify pentru teste și sintaxă (nu ține loc de testele finale Windows).
+- Nu a fost generat un setup exe în mediul Linux.

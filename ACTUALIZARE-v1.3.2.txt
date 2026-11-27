@@ -1,0 +1,7 @@
+AstralNetwork Launcher v1.3.2 — Pregătire publicare
+- Discord Rich Presence: aceeași aplicație pentru toți; image asset `astralnetwork`, cu fallback la text dacă imaginea nu a fost încărcată.
+- Logo oficial exportat la 1024x1024 și 512x512 pentru Discord.
+- Workflow GitHub Actions pentru compilarea EXE pe Windows, teste și SHA256.
+- Ghid complet de configurare Discord, build și testare înainte de publicare.
+- Identificatorul intern al instalatorului rămâne compatibil cu versiunile precedente.
+- Nu este inclus EXE precompilat. Nu este semnat digital.

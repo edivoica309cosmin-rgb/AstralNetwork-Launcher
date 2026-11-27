@@ -1,0 +1,8 @@
+AstralNetwork Launcher v1.2.1 — polish vizual Acasă
+
+Conține:
+- apropiere vizuală de mockupul aprobat
+- carduri retușate pe Acasă
+- Status Launcher și Cont ajustate
+- scroll păstrat doar în zona centrală
+- suportul anterior pentru Moduri/Texturi/Java/Skin-uri rămâne activ

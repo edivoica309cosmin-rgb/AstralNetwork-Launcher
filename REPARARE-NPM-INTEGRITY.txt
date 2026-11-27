@@ -1,0 +1,24 @@
+ASTRALNETWORK - REPARARE NPM E404 / EINTEGRITY (23.11.2026)
+
+Problema in versiunea anterioara: package-lock.json continea hash-ul SHA512
+de la get-intrinsic 1.3.0, dar URL-ul si versiunea spuneau 1.3.1.
+Eroarea npm EINTEGRITY era deci justificata; npm a refuzat pachetul diferit.
+Mai devreme string_decoder a avut o problema similara.
+
+REZOLVARE IN ACEST PACHET:
+1. package-lock.json vechi a fost eliminat din arhiva.
+2. PREPARA-DEPENDINTE.bat regenereaza un lock REAL la prima executie
+   din registry.npmjs.org, apoi ruleaza npm ci (verificare SHA512 ON).
+3. Foloseste un cache npm separat pentru AstralNetwork; nu modifica
+   cache-ul npm al altor aplicatii.
+4. Daca totul merge, executa CONSTRUIESTE-EXE.bat ca de obicei.
+5. Daca exista un lock vechi in folder, este mutat in
+   package-lock.anterior.json inainte de regenerare.
+6. Daca eroarea reapare, ruleaza REGENEREAZA-NPM-LOCK.bat.
+
+IMPORTANT:
+- WARN deprecated nu opreste instalarea.
+- Nu dezactivam verificarea de integritate; npm trebuie sa refuze
+  orice arhiva care nu corespunde hash-ului asteptat.
+- Windows installer EXE si instalarea live Java/Minecraft necesita test real.
+- Nu sterge datele Minecraft din %%APPDATA%%.

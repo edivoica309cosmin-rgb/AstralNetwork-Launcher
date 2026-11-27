@@ -1,0 +1,81 @@
+{
+  "name": "astralnetwork-launcher",
+  "version": "1.4.6",
+  "description": "AstralNetwork Launcher - Minecraft Java Edition desktop launcher",
+  "main": "src/main/main.js",
+  "author": "AstralNetwork",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main/main.js && node --check src/main/engine.js && node --check src/main/asset-repair.js && node --check src/main/store.js && node --check src/renderer/app.js && node --check src/main/preload.js && node --check src/main/window-layout.js && node --check src/main/java-runtime.js && node --check src/main/skin-manager.js && node --check src/main/content-catalog.js && node --check src/main/data-directory.js && node --check src/main/desktop-features.js && node --check src/main/performance.js && node --check src/main/discord-activity.js && node --check setup/main.cjs && node --check setup/preload.cjs && node --check setup/renderer.js && node --check scripts/prepare-modern-setup.cjs && node --check setup-builder.config.cjs && node --check scripts/build-nsis.cjs && node --check setup/install-path.cjs && node --check src/main/update-center.js && node --check src/main/system-meter.js && node --check src/renderer/skin3d.js && node --check src/main/auto-update.js",
+    "dist:win": "node scripts/build-nsis.cjs",
+    "dist:portable": "electron-builder --win portable",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run check && npm test",
+    "dist:modern": "npm run dist:win -- --x64 --publish never && node scripts/prepare-modern-setup.cjs && electron-builder --config setup-builder.config.cjs --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "@xmcl/core": "2.15.1",
+    "@xmcl/installer": "5.4.0",
+    "msmc": "5.0.5",
+    "discord-rpc": "4.0.1",
+    "electron-updater": "6.8.10"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ro.mythralcraft.launcher",
+    "productName": "AstralNetwork Launcher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "assets/icon.ico",
+      "!node_modules/register-scheme/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "AstralNetwork-Launcher-${version}-Setup.${ext}",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "include": "build/installer.nsh",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerIcon": "build/installerIcon.ico",
+      "uninstallerIcon": "build/uninstallerIcon.ico",
+      "language": "1048",
+      "runAfterFinish": true
+    },
+    "npmRebuild": false,
+    "copyright": "Copyright © 2026 AstralNetwork",
+    "asar": true,
+    "asarUnpack": [
+      "src/main/unzip-java.ps1"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "edivoica309cosmin-rgb",
+        "repo": "AstralNetwork-Launcher",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron@35.7.5": true
+  }
+}

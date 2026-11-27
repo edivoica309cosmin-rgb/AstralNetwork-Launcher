@@ -1,0 +1,12 @@
+MYTHRALCRAFT LAUNCHER v1.2.3 - UI fidel schiței aprobate
+
+Actualizare peste v1.2.2:
+1. Închide launcherul.
+2. Fă o copie de rezervă a folderului curent.
+3. Deschide arhiva AstralNetwork-UPDATE-UI-v1.2.3.zip.
+4. Copiază conținutul arhivei DIRECT în folderul launcherului existent (acolo unde e package.json), acceptând înlocuirea. NU crea subfolder suplimentar.
+5. Pornește npm start sau scriptul folosit anterior.
+
+Această actualizare conține interfața, imaginile, dimensionarea ferestrei, scriptul de adaptare și numărul versiunii. Nu șterge node_modules sau datele Minecraft din AppData.
+
+Aspectul este adaptat proporțional la raportul schiței; numai zona din centru are derulare. Testele automate nu reprezintă testarea lansării reale Minecraft pe Windows.

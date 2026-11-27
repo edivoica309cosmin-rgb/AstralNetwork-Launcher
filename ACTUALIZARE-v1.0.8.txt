@@ -1,0 +1,12 @@
+MYTHRALCRAFT LAUNCHER v1.0.8 — FIX ASSETS
+
+1. Inchide launcherul.
+2. Extrage toate fisierele din arhiva de patch in folderul cu package.json.
+3. Accepta inlocuirea fisierelor vechi.
+4. Porneste launcherul cu npm start.
+5. Instaleaza prima data Minecraft 1.21.11 Vanilla.
+6. Daca apare eroare, deschide Setari si apasa Copiaza jurnalul. Verifica si liniile DETALIU RESURSA.
+
+Nu sterge node_modules sau AppData. Nu dezactiva antivirusul sau verificarea HTTPS.
+Reinstalarea Java ori Electron nu este necesara pentru aceasta reparare.
+Jocul nu a fost testat efectiv pe Windows in mediul de construire.

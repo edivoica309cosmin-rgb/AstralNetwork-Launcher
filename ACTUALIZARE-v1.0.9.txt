@@ -1,0 +1,17 @@
+MYTHRALCRAFT LAUNCHER v1.0.9 — REPARARE DESCĂRCĂRI ASSETS / UND_ERR_SOCKET
+
+1. Închide launcherul.
+2. Extrage patch-ul în același folder unde este package.json.
+3. Acceptă înlocuirea fișierelor modificate.
+4. Pornește cu npm start.
+5. Încearcă 26.3 / Vanilla și apoi 1.21.8 / Fabric.
+
+S-a reparat cazul din jurnal: SocketError în XMCL, dar 0 fișiere lipsă din 5149.
+La eroare de assets, launcherul nu mai repetă inutil descărcarea XMCL.
+În schimb instalează/validează clientul, verifică direct toate assets cu SHA1,
+recuperează doar lipsurile și instalează bibliotecile separat.
+Pentru modloadere, verifică doar bibliotecile lor (resursele Vanilla sunt deja prezente).
+
+Nu șterge node_modules sau %APPDATA%\mythralcraft-launcher.
+Păstrează vechile instalări și profiluri Minecraft.
+Nu a fost testată instalarea Minecraft pe un PC Windows real în acest mediu.

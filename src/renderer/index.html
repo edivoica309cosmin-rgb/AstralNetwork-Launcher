@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>AstralNetwork Launcher</title>
+  <link href="styles.css" rel="stylesheet" />
+  <link href="premium-responsive.css" rel="stylesheet" />
+  <link href="evolution.css" rel="stylesheet" />
+  <link href="home-no-scroll.css" rel="stylesheet" />
+  <link href="sidebar-polish.css" rel="stylesheet" />
+  <link href="premium-fx.css" rel="stylesheet" />
+  <link rel="stylesheet" href="discord-premium.css"/>
+  <link rel="stylesheet" href="brand-status-polish.css"/>
+  <link rel="stylesheet" href="window-frame-polish.css"/>
+  <link rel="stylesheet" href="astral-experience.css"/>
+  <link rel="stylesheet" href="astral-studio.css"/>
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2c0-4 3.5-6 8-6s8 2 8 6v2z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 3h5v4a3 3 0 1 0 3 0V3h4v8h-4a3 3 0 1 0 0 3h4v7h-7v-4a3 3 0 1 0-3 0v4H3v-7h4a3 3 0 1 0 0-3H3V3z"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3 4 5 1 11l5 3 2-3v10h8V11l2 3 5-3-3-6-4-2a5 5 0 0 1-8 0Z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="2"/><path d="m4 19 6-6 3 3 3-5 5 8z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><circle cx="7" cy="7" r="1" fill="#100b21"/><circle cx="7" cy="17" r="1" fill="#100b21"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 2-.5 3a8 8 0 0 0-2 1L5 4 2 7l2 2.5a8 8 0 0 0-.2 2L1 13l1 4 3-.1a8 8 0 0 0 1.6 1.5L6 21l4 2 2-2.3a8 8 0 0 0 2 0l2 2.3 4-2-.6-2.6A8 8 0 0 0 21 17l3 .1 1-4-2.8-1.5a8 8 0 0 0-.2-2L24 7l-3-3-2.5 2a8 8 0 0 0-2-1L16 2z" transform="translate(-1 -1) scale(.98)"/><circle cx="12" cy="12" r="4" fill="#140c27"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 14 8-14 8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v14m-5-5 5 5 5-5M4 18v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2 6 7 11l5-8 5 8 5-5-3 14H5z"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M19 5c-2-.9-4-.9-4-.9l-.5 1C13 5 11 5 9.5 5.1l-.5-1S7 4 5 5c-2 3-3 6-3 11a16 16 0 0 0 5 3l1-2c-1-.3-1.7-.6-2.5-1 3 2 10 2 13 0-.8.4-1.5.7-2.5 1l1 2a16 16 0 0 0 5-3c0-5-1-8-3-11ZM9 14a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 10h4l12-6v16L7 14H3zM7 14l2 7h4l-3-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 11a9 9 0 1 0-2 6m2-11v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h8l2 3h8v11H3z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 13h7l-1 9 10-13h-7z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20h2a2.5 2.5 0 0 0 2-4 2 2 0 0 1 2-3h1a4 4 0 0 0 4-4C23 6 18 2 12 2ZM7 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm7 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m6 8 4 4-4 4m7 1h5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-titlebar">
+      <div class="brand">
+        <div class="logo-mark"><span class="logo-crown">✦</span><strong>A</strong></div>
+        <div class="brand-copy"><span class="brand-name">AstralNetwork</span><small>Launcher v1.4.6</small></div>
+      </div>
+      
+      <button type="button" id="command-open" class="studio-title-button" title="Command Center (Ctrl+K)" aria-label="Command Center"><svg><use href="#i-terminal"/></svg><span>Comenzi</span><kbd>Ctrl K</kbd></button><button type="button" id="update-open" class="studio-title-button" title="Actualizări" aria-label="Actualizări"><svg><use href="#i-refresh"/></svg><i id="update-dot" hidden></i></button>
+      <button type="button" id="download-center-open" class="download-center-trigger" title="Download Center" aria-label="Deschide Download Center"><svg><use href="#i-download"/></svg><span>Descărcări</span><i id="download-indicator" hidden></i></button>
+      <div class="window-controls" role="group" aria-label="Controale fereastră">
+        <button type="button" data-window="minimize" aria-label="Minimizează" title="Minimizează"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
+        <button type="button" data-window="maximize" aria-label="Maximizează / Restaurează" title="Maximizează / Restaurează"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="5" width="10" height="10" rx="1"/></svg></button>
+        <button type="button" data-window="close" aria-label="Închide" title="Închide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+      </div>
+    </header>
+
+    <div class="body-layout">
+      <aside class="sidebar">
+        
+        <nav class="nav-list" aria-label="Navigare">
+          <button class="nav-item active" data-page="home" title="Acasă"><svg><use href="#i-home"/></svg><span>Acasă</span><span class="nav-dot"></span></button>
+          <button class="nav-item" data-page="account" title="Cont"><svg><use href="#i-user"/></svg><span>Cont</span></button>
+          <button class="nav-item" data-page="skins" title="Skin-uri"><svg><use href="#i-shirt"/></svg><span>Skin-uri</span></button>
+          <button class="nav-item" data-page="versions" title="Versiuni"><svg><use href="#i-box"/></svg><span>Versiuni</span></button>
+          <button class="nav-item" data-page="mods" title="Moduri"><svg><use href="#i-puzzle"/></svg><span>Moduri</span></button>
+          <button class="nav-item" data-page="textures" title="Texturi"><svg><use href="#i-image"/></svg><span>Texturi</span></button>
+          <button class="nav-item" data-page="servers" title="Servere"><svg><use href="#i-server"/></svg><span>Servere</span></button>
+          
+          <div class="nav-divider" role="separator" aria-label="Instrumente și personalizare"></div>
+          <button class="nav-item" data-page="performance" title="Performanță"><svg><use href="#i-bolt"/></svg><span>Performanță</span></button>
+          <button class="nav-item" data-page="appearance" title="Aspect"><svg><use href="#i-palette"/></svg><span>Aspect</span></button>
+          <button class="nav-item" data-page="settings" title="Setări"><svg><use href="#i-settings"/></svg><span>Setări</span></button>
+        </nav>
+        <div class="sidebar-bottom astral-status-card" aria-label="Stare AstralNetwork Launcher">
+          <div class="astral-status-top"><span class="astral-status-label"><span class="astral-status-diamond" aria-hidden="true">✦</span> ASTRAL CORE</span><span class="astral-status-decor" aria-hidden="true">•••</span></div>
+          <div class="astral-status-main">
+            <div class="astral-status-art" aria-hidden="true"></div>
+            <div class="astral-status-copy"><strong>Pregătit de joc</strong><small>Minecraft Launcher</small></div>
+          </div>
+          <div class="sidebar-bottom-meta astral-status-footer"><span class="astral-status-version">v1.4.6</span><span class="astral-status-live"><i aria-hidden="true"></i> Launcher activ</span></div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section id="page-home" class="page active">
+          <div class="hero">
+            <div class="hero-art"></div>
+            <div class="hero-shine"></div>
+            <div class="astral-atmosphere" aria-hidden="true"><div class="ambient-wave"></div><div class="ambient-stars"></div></div>
+            <div class="hero-copy">
+              
+              <h1>AstralNetwork</h1>
+              <h2>Minecraft Launcher</h2>
+              <p>Joacă Minecraft simplu, rapid și modern. Conectează-te pe serverul nostru și trăiește o experiență unică!</p>
+              <div class="hero-actions">
+                <button id="hero-launch" class="btn btn-primary"><svg><use href="#i-play"/></svg> Joacă pe AstralNetwork</button>
+                <button id="hero-discord" class="btn btn-glass"><svg><use href="#i-discord"/></svg> Discord</button>
+              </div>
+              <div class="hero-benefits"><button class="hero-perf-link" data-page="performance">⚡ Performance Mode →</button><span>ϟ Lansare rapidă</span><span>◇ Profiluri separate</span><span>✦ Lumea ta</span></div>
+            </div>
+          </div>
+
+          <div class="lower-grid">
+            <div class="surface news-panel">
+              <div class="panel-title"><h3><svg class="purple-icon"><use href="#i-megaphone"/></svg> Noutăți & Update-uri</h3><button class="tiny-link" data-page="versions">Versiuni <svg><use href="#i-arrow"/></svg></button></div>
+              <div class="news-list">
+                <div class="news-item"><div class="news-thumb news-thumb-logo"><div class="logo-mark mini"><span class="logo-crown">✦</span><strong>A</strong></div></div><div class="news-text"><strong>AstralNetwork v1.4.6 · Studio Experience</strong><span>Theme Studio, monitorizare sistem, skin-uri 3D și Command Center.</span></div><div class="news-meta"><span class="news-chip">NOU</span><span class="news-date">24 Noi 2026</span></div></div>
+                <div class="news-item"><img src="assets/winter-event.webp" alt="Peisaj Minecraft de iarnă"/><div class="news-text"><strong>Lumea ta, stilul tău</strong><span>Descoperă moduri și texturi pentru profilul tău.</span></div><div class="news-meta"><span class="news-chip green">MODURI</span></div></div>
+                <div class="news-item"><img src="assets/patch-world.webp" alt="Construcție Minecraft"/><div class="news-text"><strong>Pregătit de multiplayer</strong><span>Adaugă serverul și invitația Discord în Servere.</span></div><div class="news-meta"><span class="news-chip">SERVER</span></div></div>
+              </div>
+            </div>
+            <div class="surface promo-panel">
+              <div class="promo-image"></div>
+              <div class="promo-text"><strong>AstralNetwork</strong><span>Server Oficial</span><div id="promo-status" class="promo-status">Configurează adresa serverului</div></div>
+              <button id="promo-join" class="btn btn-primary btn-block"><svg><use href="#i-play"/></svg> Conectează-te acum</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-skins" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">ASTRAL CUSTOMIZATION</span><h1>Skin Studio</h1><p>Importă, previzualizează și organizează skin-urile tale Minecraft.</p></div></div>
+          <div class="skin-studio">
+            <div class="surface skin-stage">
+              <div class="skin-stage-top"><span class="section-eyebrow">PERSONAJUL TĂU</span><span class="skin-stage-tag">64×64 PNG</span></div>
+              <div class="skin-preview-art"><div class="skin-aura"></div><canvas id="skin-canvas" width="280" height="300" aria-label="Previzualizare personaj Minecraft 3D" tabindex="0"></canvas></div>
+              <div class="skin-controls"><button id="skin-left" class="btn btn-glass" title="Rotește la stânga">↶</button><button id="skin-spin" class="btn btn-outline" aria-pressed="false">Rotire automată</button><button id="skin-right" class="btn btn-glass" title="Rotește la dreapta">↷</button><button id="skin-reset" class="btn btn-glass">Reset</button></div><small class="hint">Trage personajul pentru rotire. Poți folosi și săgețile.</small><strong id="skin-selected-title">Niciun skin selectat</strong>
+              <span id="skin-selected-variant" class="hint">Importă o imagine Minecraft PNG pentru previzualizare.</span>
+              <div class="feature-buttons skin-actions">
+                <button id="skin-choose" class="btn btn-glass" disabled>Setează în bibliotecă</button>
+                <button id="skin-upload" class="btn btn-primary" disabled>Aplică pe cont Microsoft</button>
+              </div>
+              <small class="skin-disclaimer">Cont Microsoft: skin-ul se încarcă în profilul oficial Minecraft. Cont Offline: skin-ul rămâne salvat local; Vanilla nu îl afișează automat în joc.</small>
+            </div>
+            <div class="surface skin-library">
+              <div class="skin-library-header"><div><span class="section-eyebrow">SKIN LIBRARY</span><h2>Biblioteca mea</h2><p>Stilul tău, aventura ta.</p></div><button id="skin-refresh" class="btn btn-outline">Reîncarcă</button></div>
+              <div class="skin-import"><label><span>Modelul brațelor</span><select id="skin-model"><option value="classic">Classic · Steve</option><option value="slim">Slim · Alex</option></select></label><button id="skin-import" class="btn btn-primary"><svg><use href="#i-download"/></svg> Importă skin PNG</button></div>
+              <div id="skins-list" class="skin-list"><div class="empty-state">Nu există skin-uri salvate.</div></div>
+              <p class="hint">Imaginile trebuie să aibă 64×64 px. Nu trimitem skin-uri pe niciun server fără să apeși „Aplică pe cont Microsoft”.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-versions" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">GAME LIBRARY</span><h1>Biblioteca de versiuni</h1><p>Instalează Minecraft și creează profiluri independente.</p></div><button id="refresh-versions" class="btn btn-glass"><svg><use href="#i-refresh"/></svg> Reîncarcă</button></div>
+          <div class="surface install-panel">
+            <div class="section-eyebrow">INSTALARE VERSIUNE NOUĂ</div>
+            <div class="install-grid">
+              <label><span>Versiune Minecraft</span><select id="install-version"><option value="">Se încarcă...</option></select></label>
+              <label><span>Tip de profil</span><select id="install-loader"><option value="vanilla">Vanilla</option><option value="optifine">OptiFine</option><option value="fabric">Fabric</option><option value="forge">Forge</option><option value="neoforge">NeoForge</option></select></label>
+              <label id="custom-loader-wrap" class="hidden"><span>Versiune loader (opțional)</span><input id="loader-version" placeholder="Automat - recomandat" /></label>
+            </div>
+            <div id="optifine-wrap" class="optifine-warning hidden"><span>OptiFine se instalează din fișierul original .jar.</span><button id="pick-optifine" class="btn btn-outline">Alege .jar</button><button id="get-optifine" class="tiny-link">Site oficial</button><small id="optifine-file">Niciun fișier selectat.</small></div>
+            <div class="install-footer"><span>Fișierele Minecraft se descarcă la prima instalare. Este necesar internet.</span><div class="feature-buttons"><button id="check-compatibility" class="btn btn-outline">Verifică versiunea</button><button id="install-button" class="btn btn-primary"><svg><use href="#i-download"/></svg> Instalează versiunea</button></div></div>
+            <p class="hint" id="compatibility-result" aria-live="polite">Compatibilitatea depinde de versiunea aleasă și de loader. Poți verifica înainte de descărcare.</p>
+          </div>
+          <div id="install-error-panel" class="surface install-error-panel hidden" role="alert" aria-live="polite">
+            <div class="install-error-heading">⚠ Instalarea a întâmpinat o problemă</div>
+            <p id="install-error-details">Eroare de instalare.</p>
+            <div class="feature-buttons"><button id="copy-install-error" class="btn btn-glass">Copiază diagnosticul</button><button id="view-install-logs" class="btn btn-outline">Deschide jurnalul</button><button id="hide-install-error" class="btn btn-outline">Ascunde</button></div>
+            <small>Verifică versiunea Minecraft, compatibilitatea loaderului, Java și conexiunea la internet. Mesajul complet este salvat în jurnalul launcherului.</small>
+          </div>
+          <div class="panel-top-title"><h2>Profilurile mele</h2><span id="profile-count" class="counter">0 profiluri</span></div>
+          <div id="profile-list" class="profile-list"></div>
+        </section>
+
+        <section id="page-mods" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">MODRINTH × CURSEFORGE</span><h1>Moduri Minecraft</h1><p>Descoperă și instalează moduri compatibile direct în profilul Fabric, Forge sau NeoForge.</p></div></div>
+          <div class="surface feature-panel"><div class="section-eyebrow">MODURILE PROFILULUI</div><label><span>Profil Minecraft</span><select id="mods-profile"></select></label><div class="feature-buttons"><button id="add-mods" class="btn btn-outline">Importă .jar</button><button id="open-mods" class="btn btn-glass">Deschide folderul</button></div><div id="mods-list" class="file-list"></div></div>
+          <div class="surface feature-panel content-market" data-kind="mod"><div class="market-heading"><div><span class="section-eyebrow">BIBLIOTECA ONLINE</span><h2>Explorează moduri</h2></div><span class="market-tag">Instalare directă</span></div><div class="catalog-toolbar"><label><span>Sursa</span><select id="mods-source"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select></label><label class="catalog-query"><span>Caută un mod</span><input id="mods-query" placeholder="Ex: Sodium, JEI, minimap..." maxlength="90" spellcheck="false" /></label><button id="mods-search" class="btn btn-primary">Caută</button></div><p id="mods-catalog-note" class="hint">Alege profilul și caută moduri. Sunt afișate doar proiecte compatibile.</p><div id="mods-results" class="catalog-results"><div class="empty-state">Caută moduri pe Modrinth sau CurseForge.</div></div><div class="catalog-footer"><button id="mods-more" class="btn btn-outline hidden">Încarcă mai multe</button></div></div>
+          <div class="surface cf-access"><div><strong>Integrare CurseForge API</strong><p>CurseForge solicită o cheie API aprobată pentru accesul din launchere externe. Modrinth funcționează fără cheie. Nu distribui cheia altor persoane.</p><span id="mods-cf-status" class="hint">Verificare configurare...</span></div><div class="cf-key-controls"><input id="mods-cf-key" type="password" placeholder="Cheie API aprobată (opțional)" autocomplete="off"/><button id="mods-save-key" class="btn btn-outline">Salvează</button><button id="mods-clear-key" class="btn btn-glass">Șterge cheia</button><button id="mods-open-cf" class="btn btn-glass">Site CurseForge</button></div></div>
+        </section>
+
+        <section id="page-textures" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">RESOURCE PACKS</span><h1>Texturi & Resource Packs</h1><p>Caută pe Modrinth și CurseForge. Pachetele .zip se instalează separat în profilul ales.</p></div></div>
+          <div class="surface feature-panel"><div class="section-eyebrow">TEXTURILE PROFILULUI</div><label><span>Profil Minecraft</span><select id="textures-profile"></select></label><div class="feature-buttons"><button id="add-textures" class="btn btn-outline">Importă .zip</button><button id="open-textures" class="btn btn-glass">Deschide resourcepacks</button></div><div id="textures-list" class="file-list"></div><p class="hint">Activezi pachetele în Minecraft → Options → Resource Packs.</p></div>
+          <div class="surface feature-panel content-market" data-kind="resourcepack"><div class="market-heading"><div><span class="section-eyebrow">BIBLIOTECA ONLINE</span><h2>Descoperă texturi</h2></div><span class="market-tag">Instalare .zip</span></div><div class="catalog-toolbar"><label><span>Sursa</span><select id="textures-source"><option value="modrinth">Modrinth</option><option value="curseforge">CurseForge</option></select></label><label class="catalog-query"><span>Caută texturi</span><input id="textures-query" placeholder="Ex: Faithful, Bare Bones, 16x..." maxlength="90" spellcheck="false" /></label><button id="textures-search" class="btn btn-primary">Caută</button></div><p id="textures-catalog-note" class="hint">Selectează un profil și caută pachete de resurse compatibile.</p><div id="textures-results" class="catalog-results"><div class="empty-state">Caută pachete de texturi pe Modrinth sau CurseForge.</div></div><div class="catalog-footer"><button id="textures-more" class="btn btn-outline hidden">Încarcă mai multe</button></div></div>
+          <div class="surface cf-access"><div><strong>Integrare CurseForge API</strong><p>Pentru instalare automată de pe CurseForge este necesară o cheie API aprobată. Modrinth funcționează fără cheie.</p><span id="textures-cf-status" class="hint">Verificare configurare...</span></div><div class="cf-key-controls"><input id="textures-cf-key" type="password" placeholder="Cheie API aprobată (opțional)" autocomplete="off"/><button id="textures-save-key" class="btn btn-outline">Salvează</button><button id="textures-clear-key" class="btn btn-glass">Șterge cheia</button><button id="textures-open-cf" class="btn btn-glass">Site CurseForge</button></div></div>
+        </section>
+
+        <section id="page-account" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">SECURE ACCOUNT</span><h1>Cont Minecraft</h1><p>Conectare Microsoft pentru Minecraft: Java Edition.</p></div></div>
+          <div class="surface account-feature"><div class="avatar big" id="account-avatar">?</div><div><h2 id="account-title">Alege cum te conectezi</h2><p id="account-description">Poți folosi un nickname offline sau un cont Microsoft care deține jocul.</p><div class="feature-buttons"><button id="account-logout" class="btn btn-glass hidden">Deconectează profilul actual</button></div></div></div>
+          <div class="auth-options">
+            <div class="surface feature-panel auth-card"><div class="section-eyebrow">FĂRĂ CONT MICROSOFT</div><h3>Joacă offline</h3><p>Introdu doar un nickname. Poți juca Singleplayer și pe servere cu autentificarea online dezactivată.</p><label><span>Nickname Minecraft (3–16 caractere)</span><input id="offline-name" minlength="3" maxlength="16" spellcheck="false" autocomplete="off" placeholder="Ex: AstralPlayer" /></label><button id="account-offline" class="btn btn-primary">Folosește numele și joacă</button><small>Nu poți intra pe servere premium / online-mode cu acest profil.</small></div>
+            <div class="surface feature-panel auth-card"><div class="section-eyebrow">CONT CU LICENȚĂ</div><h3>Microsoft Minecraft</h3><p>Conectare prin Microsoft pentru Minecraft Java Edition și serverele care cer cont verificat.</p><button id="account-login" class="btn btn-glass">Conectează cont Microsoft</button><small>Datele de autentificare nu sunt cerute în această pagină.</small></div>
+          </div>
+          <p class="hint">Launcher neoficial. Nu este afiliat cu Mojang sau Microsoft. Fișierele Minecraft provin din surse oficiale; utilizează jocul conform licenței aplicabile.</p>
+        </section>
+
+        <section id="page-servers" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">MULTIPLAYER</span><h1>Serverul tău Minecraft</h1><p>Adaugă adresa serverului tău și conectează-te cu un singur click.</p></div></div>
+          <div class="surface feature-panel"><div class="section-eyebrow">CONFIGURAȚIE SERVER</div><label><span>Adresă IP / domeniu</span><input id="server-host" placeholder="play.exemplu.ro" /></label><label><span>Port Java Edition</span><input id="server-port" type="number" min="1" max="65535" value="25565" /></label><label><span>Invitație Discord (opțional)</span><input id="discord-url" placeholder="https://discord.gg/..." /></label><div class="feature-buttons"><button id="save-server" class="btn btn-primary">Salvează serverul</button><button id="check-server" class="btn btn-glass"><svg><use href="#i-refresh"/></svg> Testează conexiunea</button></div><div id="server-result" class="hint">Testarea verifică dacă portul TCP este accesibil; nu afișează numărul jucătorilor.</div></div>
+        </section>
+
+
+        <section id="page-performance" class="page content-page evolution-page">
+          <div class="page-intro evolution-intro"><div><span class="eyebrow">ASTRAL PERFORMANCE MODE</span><h1>Putere pentru jocul tău <span class="electric">⚡</span></h1><p>Alocare RAM inteligentă, diagnostic hardware și moduri opționale compatibile cu profilul.</p></div><span class="evolution-badge">v1.4.6 / CORE</span></div>
+          <div class="performance-hero surface">
+            <div><span class="section-eyebrow">SISTEMUL TĂU, ÎN TIMP REAL</span><h2 id="perf-device-title">Se citesc resursele...</h2><p id="perf-device-subtitle">Monitorizare RAM sistem și procesor. Fără intervenții în Windows.</p></div>
+            <div class="perf-orbit" aria-hidden="true"><div>⚡</div><span>ASTRAL</span></div>
+          </div>
+          <div class="perf-stats" aria-label="Resurse calculator">
+            <div class="surface perf-stat"><span>RAM TOTAL</span><strong id="perf-total-ram">—</strong><small>Memorie fizică instalată</small></div>
+            <div class="surface perf-stat"><span>RAM DISPONIBIL</span><strong id="perf-free-ram">—</strong><small>Estimare instantanee Windows</small></div>
+            <div class="surface perf-stat"><span>FIRE CPU</span><strong id="perf-cpu-threads">—</strong><small id="perf-cpu-model" title="Procesor">Procesor</small></div>
+          </div>
+          <div class="surface studio-monitor"><div class="studio-section-head"><div><span class="section-eyebrow">LIVE TELEMETRY</span><h2>Monitorizare sistem</h2></div><span class="studio-live" id="meter-status">În așteptare</span></div><div class="studio-meters"><div class="studio-meter"><small>CPU · SISTEM</small><strong id="meter-cpu">—</strong><progress id="meter-cpu-bar" max="100" aria-label="CPU"></progress><canvas id="meter-cpu-chart" width="260" height="55" aria-label="Istoric CPU"></canvas></div><div class="studio-meter"><small>RAM · SISTEM</small><strong id="meter-ram">—</strong><progress id="meter-ram-bar" max="100" aria-label="RAM"></progress><canvas id="meter-ram-chart" width="260" height="55" aria-label="Istoric RAM"></canvas></div></div><div class="studio-meter-footer"><span id="meter-detail">Se citesc resursele…</span><span>Memorie proces principal: <b id="meter-launcher">—</b></span></div></div><div class="surface perf-console">
+            <div class="perf-console-top"><div><span class="section-eyebrow">OPTIMIZARE RAM MINECRAFT</span><h2>Alege stilul de joc</h2></div><span class="perf-live-dot">● SISTEM ACTIV</span></div>
+            <label class="perf-profile-picker"><span>Profilul pe care îl optimizezi</span><select id="performance-profile"><option value="">Selectează profilul</option></select></label>
+            <div class="perf-modes" id="perf-modes" role="group" aria-label="Profil de performanță">
+              <button type="button" class="perf-mode" data-mode="low" aria-pressed="false"><span class="perf-mode-icon">◔</span><strong>LOW</strong><small>PC-uri cu memorie redusă</small><em>Mai puțină memorie</em></button>
+              <button type="button" class="perf-mode" data-mode="balanced" aria-pressed="false"><span class="perf-mode-icon">◈</span><strong>BALANCED</strong><small>Recomandat pentru majoritatea PC-urilor</small><em>Consum echilibrat</em></button>
+              <button type="button" class="perf-mode" data-mode="high" aria-pressed="false"><span class="perf-mode-icon">✧</span><strong>HIGH</strong><small>PC-uri cu RAM suficient</small><em>Alocare mai generoasă</em></button>
+              <button type="button" class="perf-mode" data-mode="custom" aria-pressed="false"><span class="perf-mode-icon">⚙</span><strong>CUSTOM</strong><small>Păstrează RAM din Setări</small><em>Control manual</em></button>
+            </div>
+            <div class="perf-meter"><div class="perf-meter-head"><span>RAM alocată la următoarea pornire</span><strong id="perf-game-ram">—</strong></div><div class="perf-meter-track"><div id="perf-game-ram-fill"></div></div><p id="perf-advice" class="hint">Alege un profil și un mod de performanță.</p></div>
+            <div class="perf-note"><span>ⓘ</span><span>Aceste moduri modifică memoria alocată Minecraft, nu cresc garantat FPS-ul. RAM finală este limitată automat în funcție de PC, versiunea jocului și Java.</span></div>
+          </div>
+          <div class="surface perf-mods">
+            <div class="perf-console-top"><div><span class="section-eyebrow">MOD PACK / OPTIONAL</span><h2>Moduri de optimizare</h2><p>Găsește Sodium, Lithium, FerriteCore sau Embeddium doar dacă există o versiune compatibilă cu profilul selectat.</p></div><button id="perf-find-mods" class="btn btn-primary">Caută compatibilitate</button></div>
+            <div id="perf-mod-results" class="perf-mod-results"><div class="empty-state">Alege un profil Fabric / Forge / NeoForge și apasă Caută compatibilitate. Nu instalăm nimic fără acordul tău.</div></div>
+          </div>
+        </section>
+
+        <section id="page-appearance" class="page content-page evolution-page">
+          <div class="page-intro evolution-intro"><div><span class="eyebrow">ASTRAL VISUAL ENGINE</span><h1>Theme Studio</h1><p>Alege o temă, efectele de fundal și intensitatea animațiilor. Interfața de bază rămâne familiară.</p></div><span class="evolution-badge">CUSTOMIZE / STUDIO</span></div>
+          <div class="surface appearance-preview"><div class="appearance-glow"></div><div class="appearance-preview-copy"><span class="section-eyebrow">LIVE PREVIEW</span><h2>Universul tău.<br>Regulile tale.</h2><p>Modificările apar imediat și sunt păstrate după repornire.</p><span id="theme-active-label" class="appearance-current">ASTRAL ORIGINAL</span></div><div class="appearance-preview-window" aria-hidden="true"><div class="window-mini-top"><i></i><i></i><i></i></div><div class="window-mini-body"><div class="window-mini-side"></div><div class="window-mini-panels"><div></div><div></div><div></div></div></div></div></div>
+          <div class="surface appearance-panel"><span class="section-eyebrow">COLOR SYSTEM</span><h2>Temele AstralNetwork</h2><div class="themes-grid" role="group" aria-label="Teme launcher">
+            <button class="theme-choice" data-theme="astral" aria-pressed="false"><span class="theme-art theme-astral"><i></i><b></b><em></em></span><strong>ASTRAL ORIGINAL</strong><small>Purple Neon · clasic</small><span class="theme-selected">Selectat ✓</span></button>
+            <button class="theme-choice" data-theme="nebula" aria-pressed="false"><span class="theme-art theme-nebula"><i></i><b></b><em></em></span><strong>NEBULA PULSE</strong><small>Indigo + roz electric</small><span class="theme-selected">Selectat ✓</span></button>
+            <button class="theme-choice" data-theme="midnight" aria-pressed="false"><span class="theme-art theme-midnight"><i></i><b></b><em></em></span><strong>MIDNIGHT</strong><small>Dark blue + violet subtil</small><span class="theme-selected">Selectat ✓</span></button>
+          </div></div>
+          <div class="surface appearance-panel studio-custom"><div class="studio-section-head"><div><span class="section-eyebrow">DESIGN LAB</span><h2>Personalizare avansată</h2></div><button id="studio-reset" class="btn btn-outline">Resetare</button></div><div class="studio-options"><label>Accent<select id="studio-accent"><option value="theme">Din temă</option><option value="violet">Violet</option><option value="cyan">Cyan</option><option value="rose">Rose</option><option value="emerald">Emerald</option></select></label><label>Fundal<select id="studio-background"><option value="nebula">Nebuloasă</option><option value="grid">Grilă digitală</option><option value="solid">Minimal</option></select></label><label>Opacitate panouri <output id="studio-opacity-value">90%</output><input id="studio-opacity" type="range" min="55" max="100" step="5" value="90"/></label><label>Viteză tranziții<select id="studio-motion"><option value="slow">Lentă</option><option value="normal">Normală</option><option value="fast">Rapidă</option></select></label></div><p class="hint">Opacitatea controlează straturile vizuale, nu transparența desktopului Windows.</p></div><div class="surface appearance-panel"><span class="section-eyebrow">VISUAL SETTINGS</span><h2>Mișcare & efecte</h2>
+            <label class="appearance-toggle"><span><strong>Fundal ambiental animat</strong><small>Nebuloasă și particule CSS discrete pe pagina Acasă. Poate fi dezactivat oricând.</small></span><input id="appearance-ambient" type="checkbox" role="switch"/><span class="visual-switch"></span></label>
+            <label class="appearance-toggle"><span><strong>Efecte Gaming Premium</strong><small>Glow violet, animații de interfață, tranziții și ecranul animat la pornire. Dezactivează pentru PC-uri mai slabe.</small></span><input id="appearance-premium-effects" type="checkbox" role="switch"/><span class="visual-switch"></span></label>
+            <label class="appearance-toggle"><span><strong>Reducere animații</strong><small>Elimină tranzițiile pentru dispozitive mai lente sau sensibilitate la mișcare.</small></span><input id="appearance-reduced-motion" type="checkbox" role="switch"/><span class="visual-switch"></span></label>
+            <p class="hint">Preferința de reducere a mișcării din Windows este respectată automat, chiar dacă efectele sunt activate.</p>
+          </div>
+        </section>
+
+        <section id="page-settings" class="page content-page">
+          <div class="page-intro"><div><span class="eyebrow">PERFORMANCE TUNING</span><h1>Setările launcherului</h1><p>Personalizează performanța și comportamentul jocului.</p></div></div>
+          <div class="desktop-preferences">
+            <label class="preference-row"><svg><use href="#i-play"/></svg><span class="preference-copy"><strong>Ascunde automat launcherul</strong><small>Ascunde fereastra când pornește Minecraft și o afișează din nou când jocul se închide.</small></span><input id="settings-auto-hide" type="checkbox" role="switch"/><span class="switch-track" aria-hidden="true"></span></label>
+            <label class="preference-row"><svg><use href="#i-discord"/></svg><span class="preference-copy"><strong>Discord Rich Presence</strong><small>Conectare automată la aplicația Discord pentru PC, fără token sau ID introdus manual.</small></span><input id="settings-discord-presence" type="checkbox" role="switch"/><span class="switch-track" aria-hidden="true"></span></label>
+            <div class="discord-premium-panel">
+              <div class="discord-premium-top"><span class="discord-kicker">ASTRAL × DISCORD</span><span class="discord-connection"><i id="discord-presence-dot" data-state="off"></i><span id="discord-presence-status" role="status" aria-live="polite">Dezactivat</span></span></div>
+              <div class="discord-rich-preview" aria-label="Previzualizare activitate Discord">
+                <img src="assets/discord-icon.png" alt="AstralNetwork"/>
+                <div class="discord-rich-copy"><strong>AstralNetwork</strong><span id="discord-preview-details">În launcher</span><small id="discord-preview-state">AstralNetwork</small></div>
+              </div>
+              <label class="discord-privacy"><input id="settings-discord-version" type="checkbox" checked/><span>Afișează versiunea Minecraft și loaderul selectat</span></label>
+              <p id="discord-community-info" class="discord-community-info">Adaugă invitația Discord în Servere pentru a activa butonul comunității.</p>
+              <div class="discord-actions"><button id="discord-refresh" class="btn btn-outline" type="button">Verifică Discord</button><button id="discord-open-community" class="btn btn-glass" type="button">Deschide comunitatea</button></div>
+              <small class="discord-note">Activitate opțională. Nu publicăm nickname-ul, contul Microsoft, IP-ul serverului sau tokenuri. Discord desktop trebuie să ruleze. Butoanele comunității sunt vizibile altor persoane, nu neapărat pe profilul propriu.</small>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="surface feature-panel"><div class="section-eyebrow">PERFORMANȚĂ</div><div class="memory-setting"><div><label for="settings-ram">Memorie alocată Minecraft</label><output id="settings-ram-value" for="settings-ram">1.0 GB</output></div><input id="settings-ram" type="range" min="512" max="32768" step="256" aria-describedby="settings-ram-hint"/><p id="settings-ram-hint" class="hint">Pe PC-uri cu 4 GB RAM, recomandăm 1 GB pentru Minecraft 1.8.9. Modificarea sliderului activează modul CUSTOM.</p></div><label><span>Cale executabil Java</span><input id="settings-java" placeholder="Detectare automată" /></label><div class="feature-buttons"><button id="choose-java" class="btn btn-glass">Alege Java</button><button id="detect-java" class="btn btn-outline">Verifică Java</button></div><div id="java-result" class="hint"></div>
+              <div class="java-installer"><span class="section-eyebrow">JAVA DIRECT DIN LAUNCHER</span><p class="hint">Java se detectează și se instalează automat când instalezi o versiune Minecraft, dacă lipsește. Poți instala și manual Eclipse Temurin oficial (Windows x64, SHA-256 verificat). Nu modificăm Java din Windows.</p>
+              <div class="feature-buttons"><select id="java-install-version" aria-label="Versiune Java"><option value="8">Java 8 · Minecraft vechi</option><option value="16">Java 16 · Minecraft 1.17</option><option value="17">Java 17 · Minecraft 1.18–1.20.4</option><option value="21">Java 21 · Minecraft 1.20.5+</option><option value="25">Java 25 · versiunile noi care cer Java 25</option></select><button id="install-java" class="btn btn-primary">Instalează Java</button></div>
+              <div id="java-install-status" class="hint" aria-live="polite">Alege versiunea necesară jocului tău.</div></div></div>
+            <div class="surface feature-panel"><div class="section-eyebrow">AFIȘARE & JOC</div><label><span>Lățime fereastră</span><input id="settings-width" type="number" /></label><label><span>Înălțime fereastră</span><input id="settings-height" type="number" /></label><label class="check-row"><input id="settings-fullscreen" type="checkbox"/><span>Pornește Minecraft fullscreen</span></label><label class="check-row"><input id="settings-snapshots" type="checkbox"/><span>Arată snapshot-urile în listă</span></label><div class="feature-buttons"><button id="save-settings" class="btn btn-primary">Salvează setările</button><button id="open-game-root" class="btn btn-glass"><svg><use href="#i-folder"/></svg> Folder Minecraft</button></div></div>
+          </div>
+          <div class="surface log-panel"><h3><svg><use href="#i-terminal"/></svg> Jurnal launcher</h3><div class="feature-buttons"><button id="copy-diagnostics" class="btn btn-glass">Copiază jurnalul</button><button id="open-logs" class="btn btn-outline">Deschide folderul de loguri</button></div><pre id="console-output">Launcher pregătit.</pre></div>
+        </section>
+      </main>
+
+      <aside class="right-rail">
+        <div class="surface account-rail">
+          <div class="widget-heading"><span class="outline-circle">⏣</span> Cont Minecraft</div>
+          <button id="rail-account" class="account-row"><div class="avatar" id="rail-avatar">?</div><div class="account-text"><strong id="rail-account-name">Neconectat</strong><span id="rail-account-type">Conectează contul</span></div><span class="chev">⌄</span></button>
+        </div>
+        <div class="surface play-rail">
+          <div class="widget-heading"><svg class="purple-icon"><use href="#i-box"/></svg> Versiune de joc</div>
+          <label class="fieldless"><select id="quick-profile"><option value="">Instalează o versiune</option></select></label>
+          <div class="widget-heading small-heading"><svg><use href="#i-puzzle"/></svg> Profil</div>
+          <div id="quick-loader" class="quick-loader">Alege versiunea de mai sus</div>
+          <button id="play-button" class="btn btn-primary huge"><svg><use href="#i-play"/></svg> Joacă</button>
+          <div id="current-progress" class="mini-progress"><div id="progress-track" class="progress-track"><div id="progress-fill"></div></div><span id="progress-text">Pregătit pentru aventură</span></div>
+        </div>
+        <div class="surface java-rail">
+          <div class="java-rail-heading"><span class="java-mug">♨</span><div><strong>Java auto</strong><small id="java-quick-note">Poți instala Java direct de aici.</small></div></div>
+          <button id="install-java-quick" class="btn btn-primary" title="Deschide instalatorul Java din Setări">Instalează Java</button>
+        </div>
+        <div class="surface status-rail">
+          <div class="widget-heading"><span class="pulse-icon">∿</span> Status Launcher</div>
+          <div class="status-row"><span class="status-icon" id="status-minecraft">✓</span><span id="status-minecraft-text">Verific versiuni...</span></div>
+          <div class="status-row"><span class="status-icon" id="status-java">✓</span><span id="status-java-text">Verific Java...</span></div>
+          <div class="status-row"><span class="status-icon good">✓</span><span>Launcher: v1.4.6</span></div>
+        </div>
+        
+      </aside>
+    </div>
+    <div class="footer-world"></div>
+  </div>
+  <div id="astral-splash" class="astral-splash" aria-hidden="true">
+    <div class="astral-splash-card">
+      <div class="astral-splash-symbol"><div class="splash-orbit"></div><div class="splash-orbit second"></div><img src="assets/astral-emblem.svg" alt=""/></div>
+      <strong>AstralNetwork</strong><small>GAMING PREMIUM · 1.4.6</small>
+      <div class="astral-splash-line" aria-hidden="true"><i></i></div><span class="splash-caption">INTRĂ ÎN UNIVERSUL ASTRAL</span>
+    </div>
+  </div>
+  <div id="astral-game-launch" class="astral-game-launch" role="status" aria-live="polite" aria-hidden="true">
+    <div class="astral-game-launch-card">
+      <div class="astral-game-orbit" aria-hidden="true"><span>✦</span></div>
+      <span class="astral-game-kicker">ASTRAL CORE · MINECRAFT</span>
+      <strong>Pregătesc lansarea...</strong>
+      <p id="astral-game-launch-text">Se inițializează profilul Minecraft.</p>
+      <div class="astral-game-progress" aria-hidden="true"><span></span></div>
+      <small>Nu închide launcherul în timpul pregătirii jocului.</small>
+    </div>
+  </div>
+  <div id="toast" class="notification-stack" aria-label="Notificări Astral"></div>
+  <dialog id="download-center" class="download-center" aria-labelledby="download-center-title">
+    <header class="dc-header"><div class="dc-icon"><svg><use href="#i-download"/></svg></div><div><span class="dc-eyebrow">ASTRAL CORE / TRANSFER MANAGER</span><h2 id="download-center-title">Download Center</h2><p>Descărcări și instalări Minecraft, Java și conținut.</p></div><button id="download-center-close" type="button" class="dc-close" aria-label="Închide">×</button></header>
+    <div class="dc-stats"><div><small>STARE</small><strong id="dc-state">Inactiv</strong></div><div><small>VITEZĂ</small><strong id="dc-speed">—</strong></div><div><small>TIMP RĂMAS</small><strong id="dc-eta">—</strong></div></div>
+    <div class="dc-current"><div class="dc-current-head"><strong id="dc-label">Nicio operație activă</strong><span id="dc-percent">—</span></div><p id="dc-detail">Instalează o versiune, Java sau un mod pentru a urmări progresul.</p><div id="dc-track" class="dc-track" role="progressbar" aria-label="Progres fișier"><span id="dc-fill"></span></div><div class="dc-foot"><span id="dc-size">—</span><span id="dc-file">Date în timp real</span></div></div>
+    <div class="dc-history-head"><h3>Activitate recentă</h3><button id="dc-clear" type="button" class="dc-clear">Golește istoricul</button></div><div id="dc-history" class="dc-history"></div><p class="dc-note">Progres pe etape pentru operațiile fără telemetrie de transfer. Istoricul se păstrează în sesiunea curentă.</p>
+  </dialog>
+  <dialog id="update-center" class="studio-dialog" aria-labelledby="update-title"><header class="dc-header"><div class="dc-icon"><svg><use href="#i-refresh"/></svg></div><div><span class="dc-eyebrow">ASTRAL CORE / RELEASE CHANNEL</span><h2 id="update-title">Update Center</h2><p>Descarcă versiunile stabile și actualizează launcherul.</p></div><button id="update-close" class="dc-close" aria-label="Închide">×</button></header><div class="update-hero" id="update-hero" data-status="idle"><div class="update-orb"><svg><use href="#i-refresh"/></svg></div><div><small id="update-state">NEVERIFICAT</small><h3 id="update-message" role="status">Verifică dacă există o versiune nouă.</h3><p id="update-detail">Canal GitHub Releases · stabil</p></div></div><div class="studio-versions"><div><small>VERSIUNE INSTALATĂ</small><strong id="update-current">v1.4.6</strong></div><div><small>ULTIMA VERSIUNE</small><strong id="update-latest">—</strong></div></div><label class="studio-check"><input id="update-auto" type="checkbox"/> Verifică și descarcă automat la pornire</label><div id="update-progress" hidden><progress id="update-percent" max="100" value="0"></progress><p id="update-transfer" class="hint"></p></div><div id="update-notes" class="update-notes" hidden></div><div class="studio-dialog-actions"><button id="update-check" class="btn btn-primary">Verifică actualizări</button><button id="update-install" class="btn btn-primary" hidden>Repornește și instalează</button><button id="update-release" class="btn btn-outline">Deschide GitHub Releases</button></div><p class="hint">Actualizarea se descarcă automat. Instalează după ce închizi Minecraft. Pentru versiunea din sursă, folosește GitHub Releases.</p></dialog>
+  <dialog id="command-center" class="studio-dialog command-dialog" aria-labelledby="command-title"><header class="dc-header"><div class="dc-icon"><svg><use href="#i-terminal"/></svg></div><div><span class="dc-eyebrow">ASTRAL / QUICK ACCESS</span><h2 id="command-title">Command Center</h2><p>Caută și deschide rapid o funcție.</p></div><button id="command-close" class="dc-close" aria-label="Închide">×</button></header><input id="command-query" type="search" placeholder="Caută: skin, Java, performanță..." aria-label="Caută comandă" autocomplete="off"/><div id="command-results" class="command-results" role="group" aria-label="Comenzi disponibile"></div><div class="command-footer"><span>↑ ↓ Navighează · Enter Deschide</span><span>Esc Închide</span></div></dialog>
+  <script src="skin3d.js"></script><script src="app.js"></script>
+</body>
+</html>

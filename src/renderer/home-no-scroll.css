@@ -1,0 +1,195 @@
+/* AstralNetwork 1.4.0 — Pagina Acasă fără derulare.
+   Doar pagina principală este compactată; paginile funcționale își păstrează scroll-ul. */
+.main-content:has(#page-home.active) {
+  overflow-y: hidden !important;
+  overflow-x: hidden !important;
+  padding: 0 14px 10px !important;
+  scrollbar-width: none !important;
+}
+#page-home.active {
+  display: grid !important;
+  grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  animation: none;
+}
+#page-home .hero {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+#page-home .hero-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: min(100%, 550px) !important;
+  padding: clamp(14px, 2.8vh, 32px) 18px 12px clamp(15px, 2vw, 26px) !important;
+}
+#page-home .hero h1 {
+  font-size: clamp(29px, 3vw, 49px) !important;
+  line-height: 1.06 !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+#page-home .hero h2 {
+  font-size: clamp(17px, 1.7vw, 26px) !important;
+  margin: 5px 0 clamp(6px, 1.5vh, 13px) !important;
+  line-height: 1.15 !important;
+}
+#page-home .hero p {
+  font-size: clamp(11px, .98vw, 14px) !important;
+  line-height: 1.35 !important;
+  margin: 0 0 clamp(8px, 1.5vh, 15px) !important;
+  max-width: 320px !important;
+  width: 100% !important;
+}
+#page-home .hero-actions {
+  gap: 9px !important;
+  flex-wrap: nowrap !important;
+  max-width: 100% !important;
+}
+#page-home .hero-actions .btn {
+  font-size: clamp(11px, 1vw, 14px) !important;
+  height: clamp(36px, 5vh, 46px) !important;
+  padding: 0 12px !important;
+}
+#page-home .hero-benefits {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 12px !important;
+  min-width: 0;
+  margin-top: auto !important;
+  padding-top: 9px !important;
+  font-size: clamp(9px, .87vw, 12px) !important;
+  line-height: 1.25 !important;
+}
+#page-home .hero-perf-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto;
+  min-height: 27px;
+  padding: 5px 10px !important;
+  font-size: clamp(9px, .87vw, 11px) !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#page-home .lower-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.5fr) minmax(178px, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+#page-home .news-panel,
+#page-home .promo-panel {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+#page-home .news-panel { display: flex !important; flex-direction: column !important; min-width: 0; }
+#page-home .panel-title {
+  height: clamp(37px, 5vh, 50px) !important;
+  flex: 0 0 auto !important;
+  padding: 0 12px !important;
+}
+#page-home .panel-title h3 { font-size: clamp(12px, 1.2vw, 18px) !important; white-space: nowrap; }
+#page-home .news-list {
+  flex: 1 1 auto !important;
+  display: grid !important;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 10px 8px !important;
+}
+#page-home .news-item {
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 2px 0 !important;
+  gap: 9px !important;
+  min-width: 0;
+}
+#page-home .news-item>img,
+#page-home .news-thumb {
+  width: clamp(48px, 5.3vw, 80px) !important;
+  height: clamp(38px, 5.3vh, 58px) !important;
+  flex: 0 0 auto !important;
+  object-fit: cover;
+}
+#page-home .news-thumb-logo .logo-mark { width: 41px !important; height: 41px !important; }
+#page-home .news-text { min-width: 0 !important; overflow: hidden !important; }
+#page-home .news-text strong {
+  font-size: clamp(10px, .95vw, 13px) !important;
+  line-height: 1.22 !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+}
+#page-home .news-text span {
+  font-size: clamp(9px, .86vw, 12px) !important;
+  line-height: 1.25 !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+}
+#page-home .news-meta { display: none !important; }
+#page-home .promo-panel {
+  padding: 12px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  min-width: 0;
+}
+#page-home .promo-text {
+  margin: auto auto 12px !important;
+  align-self: center;
+}
+#page-home .promo-text strong { font-size: clamp(18px, 1.65vw, 26px) !important; }
+#page-home .promo-panel .btn { height: 39px !important; flex: 0 0 39px; font-size: clamp(11px, 1vw, 14px) !important; }
+/* Formatele compacte reduc spațiile, nu elimină cardurile. */
+@media (max-height: 700px) {
+  #page-home.active { grid-template-rows: minmax(0, 1.03fr) minmax(0, 1fr); gap: 10px; }
+  #page-home .hero-copy { padding-top: 13px !important; padding-bottom: 9px !important; }
+  #page-home .hero h1 { font-size: clamp(29px, 2.8vw, 38px) !important; }
+  #page-home .hero h2 { font-size: clamp(16px, 1.55vw, 21px) !important; margin: 3px 0 8px !important; }
+  #page-home .hero p { line-height: 1.28 !important; margin-bottom: 10px !important; }
+  #page-home .hero-benefits { padding-top: 7px !important; }
+  #page-home .news-list { padding-bottom: 5px !important; }
+}
+@media (max-height: 560px) {
+  #page-home.active { grid-template-rows: minmax(0, .97fr) minmax(0, 1fr); gap: 7px; }
+  #page-home .hero-copy { padding-top: 7px !important; padding-bottom: 5px !important; }
+  #page-home .hero h1 { font-size: 28px !important; }
+  #page-home .hero h2 { margin: 3px 0 5px !important; font-size: 16px !important; }
+  #page-home .hero p { font-size: 10px !important; margin: 0 0 5px !important; line-height: 1.2 !important; }
+  #page-home .hero-actions .btn { height: 32px !important; }
+  #page-home .hero-benefits { font-size: 9px !important; padding-top: 5px !important; }
+  #page-home .hero-perf-link { min-height: 22px; padding: 3px 6px !important; }
+  #page-home .panel-title { height: 30px !important; }
+  #page-home .news-thumb,#page-home .news-item>img { height: 31px !important; width: 44px !important; }
+  #page-home .promo-text { margin-bottom: 5px !important; }
+  #page-home .promo-panel .btn { height: 31px !important; flex-basis: 31px; }
+}
+/* Evită tăierea textului „Performanță” din bara laterală la lățimi medii. */
+@media (min-width:1121px) and (max-width:1400px) {
+  .sidebar .nav-item[data-page="performance"] {
+    gap: 7px !important;
+    padding-left: 9px !important;
+    padding-right: 5px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+}

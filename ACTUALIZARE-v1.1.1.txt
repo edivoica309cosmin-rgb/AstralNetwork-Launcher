@@ -1,0 +1,31 @@
+MYTHRALCRAFT LAUNCHER v1.1.1 – ACTUALIZARE DESIGN SI FUNCTII
+
+Recomandat daca ai v1.0.9 deja functionala:
+1. Inchide complet AstralNetwork Launcher.
+2. Deschide arhiva AstralNetwork-ACTUALIZARE-v1.1.1.zip.
+3. Copiaza continutul arhivei in folderul tau cu launcherul, ACOLO UNDE ESTE package.json.
+4. Cand Windows intreaba, accepta INLOCUIREA fisierelor cu acelasi nume.
+5. Nu sterge node_modules. Nu sterge AppData\Roaming\mythralcraft-launcher.
+6. Porneste din nou INSTALLARE-SI-PORNIRE.bat sau, in CMD din folderul proiectului, ruleaza npm start.
+
+Daca pornesti de la zero: descarca arhiva completa v1.1.1 si ruleaza INSTALLARE-SI-PORNIRE.bat.
+
+Interfata:
+- Aspect mov-neon bazat pe schita de referinta.
+- Meniul din stanga, inclusiv Acasa, ramane fix.
+- Bara din dreapta ramane fixa, inclusiv Status Launcher si Java auto.
+- NUMAI zona din mijloc se poate derula vertical.
+- La ecrane inguste se compacteaza meniul in iconite (nu apare scroll lateral).
+- Skin-uri intre Cont si Versiuni, preview PNG 64x64.
+- Instaleaza Java din launcher (Eclipse Temurin; hash SHA-256). Butonul rapid porneste instalarea Java.
+
+Note de functionalitate:
+- Contul Offline permite un nickname si joc local; unele servere necesita cont Microsoft licentiat.
+- Skin-urile offline sunt stocate si previzualizate LOCAL. Vanilla offline nu le aplica automat.
+- OptiFine necesita un installer .jar compatibil ales de utilizator din sursa oficiala.
+- Nu exista garantie ca toate versiunile/modloaderele functioneaza pe orice PC fara teste reale.
+- Numarul de jucatori si tipul contului nu sunt inventate; datele de pe pagina sunt reale/locale.
+
+Teste efectuate: npm run verify (40 teste automate) + preview browser in 1536x864, 1240x790,
+1024x700, 900x600, 744x512, 640x430. Nu a fost testata in mediul de aici
+lansarea reala a Minecraft pe Windows sau downloadul real Java.

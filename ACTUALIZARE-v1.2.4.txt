@@ -1,0 +1,10 @@
+AstralNetwork Launcher v1.3.1 — UI responsive
+
+1. Inchide launcherul.
+2. Extrage CONTINUTUL arhivei UPDATE direct in folderul actual langa package.json.
+3. Accepta inlocuirea fisierelor.
+4. Porneste cu npm start.
+
+NU sterge node_modules sau datele Minecraft din AppData.
+Actualizarea modifica doar interfata + fereastra Electron; nu schimba motorul jocului.
+Testare: 46 teste automate trecute si verificare UI in browser; Windows Minecraft nu a fost retestat.

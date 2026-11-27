@@ -1,0 +1,10 @@
+AstralNetwork Launcher v1.2.0 — Moduri si Texturi din Modrinth / CurseForge
+
+1. Inchide launcherul.
+2. Extrage arhiva ACTUALIZARE-v1.2.0 peste folderul cu package.json.
+3. Pastreaza node_modules si datele Minecraft din AppData.
+4. Porneste INSTALLARE-SI-PORNIRE.bat sau npm start.
+5. Deschide Moduri sau Texturi, alege profilul, selecteaza sursa si apasa Cauta > Instaleaza.
+
+Modrinth nu cere cheie. CurseForge necesita cheie API aprobata pentru servicii terte.
+Nu toate proiectele au versiuni compatibile sau permit descarcari din launchere.

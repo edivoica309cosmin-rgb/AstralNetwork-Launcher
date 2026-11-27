@@ -1,0 +1,22 @@
+ASTRALNETWORK LAUNCHER v1.3.5 — REPARARE JAVA EPERM WINDOWS
+
+EROARE REZOLVATA IN COD
+EPERM rename <runtimes>\.java-21-...\extracted -> <runtimes>\temurin-21
+
+CE AM SCHIMBAT
+- Retry cu backoff pentru rename, frecvent blocat temporar de antivirus/Windows.
+- Fallback la copiere recursiva dupa verificarea SHA-256 a arhivei Java.
+- Fallback la un alt director Java dedicat (recovery) daca destinatia e blocata.
+- Detectarea folderelor recovery la restart si la instalari viitoare.
+- Nu sterge sau muta o versiune Java existenta in timpul jocului.
+- Jurnale suplimentare si mesaj de diagnostic specific permisiunilor.
+
+UTILIZARE
+1. Extrage intr-un folder NOU.
+2. Ruleaza CONSTRUIESTE-EXE.bat (Node.js + internet necesare).
+3. Instaleaza dist\AstralNetwork-Launcher-1.3.5-Setup.exe.
+4. Incearca instalarea Java 21 din launcher sau Minecraft 1.21.x.
+
+Atentie: patch-ul a fost testat cu erori Windows simulate;
+nu se poate confirma instalarea reala Java/Minecraft pe PC-ul tau din acest mediu.
+Datele vechi ale launcherului si directorul AppData NU sunt sterse.

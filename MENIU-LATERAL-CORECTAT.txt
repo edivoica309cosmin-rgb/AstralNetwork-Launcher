@@ -1,0 +1,11 @@
+ASTRALNETWORK v1.4.0 — MENIU LATERAL CORECTAT
+
+- Iconițe și etichete aliniate pe aceleași coloane pentru toate cele 10 butoane.
+- Eticheta „Performanță” nu mai primește margini speciale care rup alinierea.
+- Lățime optimizată la ecrane medii; interfața rămâne compactă sub 1040 px.
+- Separare discretă între secțiunile principale și Personalizare.
+- Elementul Minecraft și starea Launcher sunt acum într-un card de jos.
+- Pagina Acasă păstrează sistemul fără derulare din versiunea anterioară.
+- Integrările Java, Minecraft și funcțiile launcherului nu sunt modificate.
+
+Compilare Windows: deschide CONSTRUIESTE-EXE.bat, apoi vezi folderul dist.

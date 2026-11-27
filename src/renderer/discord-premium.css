@@ -1,0 +1,21 @@
+
+/* Discord Premium v1.4.2: contained inside Settings, respects existing themes. */
+.discord-premium-panel{border-radius:16px;border:1px solid var(--ev-edge,#72439b);background:linear-gradient(125deg,#211133,#120e22);padding:16px 18px;display:grid;gap:13px;box-shadow:inset 0 1px 0 #fff1}
+.discord-premium-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.discord-kicker{font-size:10px;color:#db9cf8;font-weight:900;letter-spacing:1.4px}
+.discord-connection{display:flex;align-items:center;gap:8px;color:#d9c5ea;font-size:11px}
+.discord-connection i{height:9px;width:9px;border-radius:50%;background:#8b7a9d;box-shadow:0 0 6px #fff1;flex:none}
+.discord-connection i[data-state=online]{background:#30d893;box-shadow:0 0 12px #30d893a9}
+.discord-connection i[data-state=waiting]{background:#f3b357;box-shadow:0 0 10px #e49a4b7d}
+.discord-rich-preview{display:flex;align-items:center;gap:15px;border-radius:13px;border:1px solid #704296;background:radial-gradient(circle at 0 0,#8520da2b,transparent 80%),#150e26;padding:14px;min-width:0}
+.discord-rich-preview img{width:62px;height:62px;object-fit:contain;flex:none;filter:drop-shadow(0 0 10px #a545ef55)}
+.discord-rich-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.discord-rich-copy strong{font-size:17px;color:#f6e5ff;line-height:1.1}
+.discord-rich-copy span{font-size:12px;color:#faf0ff}
+.discord-rich-copy small{color:#c9b0dd;font-size:11px;overflow-wrap:anywhere}
+.discord-privacy{display:flex;align-items:center!important;flex-direction:row!important;gap:10px;color:#e5d1ee;font-size:12px;font-weight:600}
+.discord-privacy input{width:17px;height:17px;accent-color:#b239f4;flex:none;margin:0}
+.discord-community-info,.discord-note{font-size:11px;color:#bcaacf;line-height:1.55;margin:0}
+.discord-actions{display:flex;gap:9px;flex-wrap:wrap}.discord-actions .btn{font-size:11px;min-height:35px}
+.discord-actions .btn:disabled{opacity:.5;cursor:default}
+@media(max-width:800px){.discord-premium-panel{padding:12px;gap:10px}.discord-rich-preview img{width:50px;height:50px}.discord-premium-top{align-items:flex-start}}

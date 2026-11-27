@@ -1,0 +1,80 @@
+name: Build AstralNetwork Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Check out launcher source
+        uses: actions/checkout@v4
+      - name: Set up Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate clean npm lock from official registry
+        shell: cmd
+        run: call PREPARA-DEPENDINTE.bat --lock-only
+      - name: Install locked dependencies
+        run: npm ci --include=dev --no-audit --no-fund
+      - name: Run syntax checks and automated tests
+        run: npm run verify
+      - name: Build installer
+        run: npm run dist:win -- --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Verify update metadata
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if (!(Test-Path dist/latest.yml)) { throw "Missing latest.yml" }
+          if (!(Select-String -Path dist/latest.yml -SimpleMatch "AstralNetwork-Launcher-$version-Setup.exe")) { throw "Invalid update target" }
+          if (!(Test-Path "dist/AstralNetwork-Launcher-$version-Setup.exe.blockmap")) { throw "Missing blockmap" }
+          if (!(Test-Path dist/win-unpacked/resources/app-update.yml)) { throw "Missing packaged update feed" }
+      - name: Build modern setup
+        run: node scripts/prepare-modern-setup.cjs && npx --no-install electron-builder --config setup-builder.config.cjs --win portable --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Generate SHA256 checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path .\dist -Filter '*.exe' -File | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $($_.Name)" | Out-File -FilePath .\dist\SHA256SUMS.txt -Encoding ascii -Append
+          }
+      - name: Upload installer for manual release
+        uses: actions/upload-artifact@v4
+        with:
+          name: AstralNetwork-Windows-Installer
+          path: |
+            dist/*-ModernSetup.exe
+            dist/*-Setup.exe
+            dist/SHA256SUMS.txt
+            dist/latest.yml
+            dist/*-Setup.exe.blockmap
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish tagged stable release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $tag = "v$version"
+          if ($env:GITHUB_REF_NAME -ne $tag -or $version -notmatch '^\d+\.\d+\.\d+$') { throw "Tag and package version must match" }
+          $assets = @("dist/AstralNetwork-Launcher-$version-Setup.exe", "dist/AstralNetwork-Launcher-$version-Setup.exe.blockmap", "dist/AstralNetwork-Launcher-$version-ModernSetup.exe", "dist/latest.yml", "dist/SHA256SUMS.txt")
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { throw "Release already exists; do not overwrite published versions" }
+          gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --verify-tag --title "AstralNetwork Launcher $version" --generate-notes --draft
+          if ($LASTEXITCODE -ne 0) { throw "Could not create release" }
+          gh release edit $tag --repo $env:GITHUB_REPOSITORY --draft=false
+          if ($LASTEXITCODE -ne 0) { throw "Could not publish release" }

@@ -1,0 +1,9 @@
+AstralNetwork v1.3.1
+
+Interfață refăcută după schița mov, nume și iconițe noi.
+Decorație Minecraft nouă fără branding MythralCraft.
+Profilurile și instalările vechi sunt reutilizate automat.
+Butonul hero conectează la serverul configurat.
+
+Extrage arhiva și rulează INSTALLARE-SI-PORNIRE.bat.
+Detalii și limite de verificare: README.md.

@@ -1,0 +1,20 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { chooseDataDirectory } = require('../src/main/data-directory');
+test('Renaming preserves existing installs and prioritizes current settings', t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'astral-data-'));
+  t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+  const current = path.join(root, 'astralnetwork-launcher');
+  const legacy = path.join(root, 'mythralcraft-launcher');
+  assert.equal(chooseDataDirectory(root,current),current);
+  fs.mkdirSync(legacy);
+  fs.writeFileSync(path.join(legacy,'launcher-settings.json'),'{}');
+  assert.equal(chooseDataDirectory(root,current),legacy);
+  fs.mkdirSync(current);
+  fs.writeFileSync(path.join(current,'launcher-settings.json'),'{}');
+  assert.equal(chooseDataDirectory(root,current),current);
+});

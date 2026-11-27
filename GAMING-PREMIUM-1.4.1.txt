@@ -1,0 +1,24 @@
+ASTRALNETWORK 1.4.1 · GAMING PREMIUM FX
+========================================
+Pornind de la v1.4.0 SIDEBAR POLISH.
+
+NOU
+- Animație de intrare a launcherului (sub 1.1 secunde, doar când efectele sunt activate).
+- Tranziții între pagini și glow violet discret pe butoane/carduri.
+- Notificări Astral cu titlu, icon și închidere.
+- Ecran de pregătire Minecraft, vizibil numai în timpul apelului real de lansare;
+  progresul este intenționat nedeterminat, nu simulează procente.
+- Setare nouă în Aspect: Efecte Gaming Premium (implicit activă).
+- Preferința Reducere animații și setarea OS reduced-motion dezactivează efectele.
+- Fundalul ambiental animat nu pornește când Efecte Gaming Premium sunt oprite.
+
+PĂSTRATE
+- Java Auto și repararea EPERM din v1.3.5; profile, moduri, texturi;
+- Acasă fără scroll și sidebar corectat din v1.4.0;
+- Nu am schimbat motorul de Minecraft sau integrarea Java.
+
+TESTARE WINDOWS
+Deschide CONSTRUIESTE-EXE.bat dintr-un folder extras complet.
+Verifică: Aspect > Efecte Gaming Premium ON/OFF, reduceri animații,
+notificările și pornirea reală a unui profil Minecraft.
+În această arhivă se află sursa și scriptul de compilare, nu un EXE precompilat.

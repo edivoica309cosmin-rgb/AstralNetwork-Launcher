@@ -1,0 +1,26 @@
+ASTRALNETWORK LAUNCHER v1.3.4 — MINECRAFT + JAVA AUTO FIX
+=======================================================
+
+REPARAT IN COD
+- Auto Java la instalarea unei versiuni Minecraft si, la nevoie, la pornire.
+- Selectare Java 8/16/17/21/25 cu verificare reala a versiunii.
+- Script PowerShell extras din app.asar inainte de executie (fix pentru setup EXE).
+- Alternativa oficiala Adoptium pentru versiuni EOL precum Java 16.
+- SHA-256, arhiva ZIP de maxim 400 MB, instalare portabila cu rollback.
+- Retry si reparare pentru download intrerupt, assets, biblioteci Minecraft.
+- Verificare fisiere .jar, nu numai .json.
+- 60/60 teste automate au trecut pe Node 22 in mediul de dezvoltare.
+
+CUM GENEREZI INSTALATORUL EXE PE WINDOWS 10/11
+1. Extrage TOATA arhiva ZIP intr-un folder.
+2. Dublu click CONSTRUIESTE-EXE.bat; necesita Node.js LTS si internet.
+3. Cand build-ul se incheie, installerul este in dist:
+   AstralNetwork-Launcher-1.3.4-Setup.exe
+4. Instaleaza si testeaza Minecraft 1.8.9 (Java 8) si Minecraft 1.21.x (Java 21).
+
+ATENTIE
+- ZIP-ul contine sursa. Nu contine setup EXE deja compilat.
+- Nu am putut rula Windows/Electron/Minecraft live aici. Testele folosesc
+  simulari pentru reteaua Minecraft, Java download si procesul de joc.
+- Jurnal: Setari / Versiuni -> Copiaza jurnalul, sau launcher.log in userData.
+- Designul interfetei si conturile existente sunt pastrate.

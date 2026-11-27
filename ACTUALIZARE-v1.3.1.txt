@@ -1,0 +1,9 @@
+AstralNetwork v1.3.1
+- Comutator ascundere automată și revenire după închiderea Minecraft.
+- Comutator Discord Rich Presence, cu un singur Application ID inclus de dezvoltator.
+- Slider RAM cu afișare în GB și salvare automată.
+- 53 de teste automate trecute.
+
+Discord configurat cu Application ID comun: 1571969213512548533.
+Activează Discord Rich Presence în Setări și pornește Discord desktop.
+Designul dashboardului este păstrat.

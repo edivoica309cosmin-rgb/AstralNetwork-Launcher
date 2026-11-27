@@ -1,0 +1,58 @@
+/* AstralNetwork 1.4.1 · Gaming Premium FX — scoped, optional, GPU-friendly details. */
+body:not(.premium-fx) .page { animation: none !important; }
+body.premium-fx .page.active { animation: astralPageArrive .23s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes astralPageArrive { from { opacity:.1; transform:translate3d(0,9px,0); } to { opacity:1; transform:translate3d(0,0,0); } }
+/* Subtle glow only on hovered, focused or selected controls; no constant blur on full-screen content. */
+body.premium-fx .btn,
+body.premium-fx .theme-choice,
+body.premium-fx .perf-mode,
+body.premium-fx .hero-perf-link { transition:transform .17s ease,box-shadow .17s ease,filter .17s ease,border-color .17s ease; }
+body.premium-fx .btn:not(:disabled):hover,
+body.premium-fx .hero-perf-link:hover { transform:translate3d(0,-2px,0); box-shadow:0 5px 20px var(--ev-glow),inset 0 1px 0 #ffffff38; }
+body.premium-fx .theme-choice:hover,
+body.premium-fx .perf-mode:not(:disabled):hover { transform:translate3d(0,-2px,0); box-shadow:0 6px 24px var(--ev-glow); }
+body.premium-fx .sidebar .nav-item:not(.active):hover { box-shadow:inset 3px 0 0 var(--ev-accent) !important; }
+body.premium-fx .hero { box-shadow:0 14px 35px #09020d75,0 0 18px var(--ev-glow); }
+body.premium-fx .hero::after { content:'';position:absolute;z-index:3;pointer-events:none;left:24px;right:24px;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--ev-accent),transparent);opacity:.38; }
+/* Startup splash: uses opacity + transform only, auto dismissed by JS. */
+.astral-splash { position:fixed;inset:0;z-index:220;display:grid;place-items:center;background:#0e091be8;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .27s ease,visibility .27s; }
+.astral-splash.is-visible { opacity:1;visibility:visible; }
+.astral-splash.is-leaving { opacity:0; }
+.astral-splash-card { width:min(380px,80vw);padding:29px 28px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;border:1px solid var(--ev-edge);border-radius:24px;background:linear-gradient(140deg,#25123e,#100b1f);box-shadow:0 22px 70px #0009,0 0 46px var(--ev-glow);transform:translate3d(0,10px,0) scale(.97);transition:transform .4s cubic-bezier(.2,.8,.2,1); }
+.astral-splash.is-visible .astral-splash-card { transform:translate3d(0,0,0) scale(1); }
+.astral-splash-symbol { width:70px;height:70px;border:1px solid var(--ev-accent);border-radius:22px;display:grid;place-items:center;background:radial-gradient(circle,#7027c0,#211237);box-shadow:0 0 22px var(--ev-glow);margin-bottom:12px; }
+.astral-splash-symbol span { font-size:38px;color:#fae4ff;text-shadow:0 0 18px var(--ev-accent); }
+.astral-splash-card strong {font-size:26px;font-weight:900;letter-spacing:-1px;}
+.astral-splash-card small {color:#d7aae9;letter-spacing:2px;font-size:10px;font-weight:800;margin-top:3px;}
+.astral-splash-line {height:4px;border-radius:5px;background:#3d245a;overflow:hidden;width:78%;margin-top:24px;}
+.astral-splash-line i {display:block;background:linear-gradient(90deg,var(--ev-accent2),var(--ev-accent),#e5acff);height:100%;width:100%;transform-origin:left;animation:astralSplashFill .68s ease-out both;}
+@keyframes astralSplashFill {from{transform:scaleX(.02)}to{transform:scaleX(1)}}
+/* Launch overlay follows the real RPC lifecycle; no simulated progress percentage. */
+.astral-game-launch {position:fixed;inset:0;z-index:210;display:none;align-items:center;justify-content:center;background:#0c071cd9;padding:18px;}
+.astral-game-launch.is-visible {display:flex;}
+.astral-game-launch-card {position:relative;max-width:min(420px,95vw);width:100%;padding:32px 30px;border:1px solid var(--ev-edge);border-radius:21px;background:radial-gradient(ellipse at 50% 0%,#56317578,transparent 75%),#1a112b;box-shadow:0 24px 65px #000a,0 0 25px var(--ev-glow);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.astral-game-orbit {display:grid;place-items:center;width:72px;height:72px;border:2px solid var(--ev-accent);border-top-color:#ffffff22;border-radius:50%;margin-bottom:7px;}
+.astral-game-orbit span {font-size:35px;color:#f7d3ff;}
+body.premium-fx .astral-game-orbit {animation:astralSpin 1.35s linear infinite;}
+body.premium-fx .astral-game-orbit span {animation:astralSpin 1.35s linear reverse infinite;}
+@keyframes astralSpin {to{transform:rotate(360deg)}}
+.astral-game-kicker {font-size:10px;font-weight:850;letter-spacing:1.8px;color:#d29be8;}
+.astral-game-launch-card strong {font-size:23px;line-height:1.2;}
+.astral-game-launch-card p {font-size:12px;color:#d4c4e3;margin:4px 0 7px;overflow-wrap:anywhere;}
+.astral-game-launch-card small {font-size:10px;color:#ad9bbb;line-height:1.4;}
+.astral-game-progress {height:5px;background:#352147;overflow:hidden;border-radius:10px;width:100%;margin:5px 0 3px;}
+.astral-game-progress span {display:block;height:100%;width:30%;border-radius:10px;background:linear-gradient(90deg,var(--ev-accent2),var(--ev-accent));}
+body.premium-fx .astral-game-progress span {animation:astralIndeterminate 1.15s ease-in-out infinite alternate;}
+@keyframes astralIndeterminate {from{transform:translateX(-105%)}to{transform:translateX(340%)}}
+/* In-app notification with explicit, safe text nodes. */
+.toast {display:flex;align-items:flex-start;gap:10px;min-width:230px;padding:11px 12px !important;max-width:min(390px,calc(100vw - 32px));}
+.astral-toast-badge {display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;background:linear-gradient(135deg,var(--ev-accent2),var(--ev-accent));box-shadow:0 0 13px var(--ev-glow);font-size:19px;font-weight:900;}
+.toast.error .astral-toast-badge {background:linear-gradient(135deg,#af285c,#ed5c7d);}
+.astral-toast-content {display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;}
+.astral-toast-content strong {font-size:12px;letter-spacing:.3px;}
+.astral-toast-content>span {font-size:11px;line-height:1.45;color:#e0cee8;overflow-wrap:anywhere;font-weight:500;}
+.astral-toast-close {border:0;background:transparent;font-size:18px;line-height:1;color:#cbb1dc;flex:none;border-radius:4px;padding:3px 5px;}
+.astral-toast-close:hover,.astral-toast-close:focus-visible {background:#ffffff1d;color:white;}
+@media(max-height:590px){.astral-splash-card {padding:18px 20px;}.astral-game-launch-card {padding:22px;}}
+@media(prefers-reduced-motion:reduce){.astral-splash,.astral-splash-card,.astral-splash-line i,.astral-game-orbit,.astral-game-orbit span,.astral-game-progress span{animation:none!important;transition:none!important;}}
+body.reduce-motion .astral-splash,body.reduce-motion .astral-splash-card,body.reduce-motion .astral-splash-line i {animation:none!important;transition:none!important;}

@@ -1,0 +1,24 @@
+AstralNetwork Launcher v1.2.2 — reparare UI pe baza filmarii utilizatorului
+
+SCHIMBARI
+- Butoanele din hero raman pe acelasi rand la dimensiuni desktop, inclusiv 1214x658.
+- Fundalul decorativ de jos nu se mai suprapune peste stiri, Java sau Status Launcher.
+- Panoul din dreapta este compactat astfel incat statusul complet sa fie vizibil.
+- Regula: derulare verticala doar in zona centrala; bara superioara, meniul lateral si panoul de lansare raman fixe.
+- Navigatia si cardurile se adapteaza la rezolutii mai mici.
+- Functiile existente pentru Vanilla, Fabric, Forge, NeoForge, OptiFine, Java, Skin-uri, Modrinth si CurseForge nu au fost rescrise.
+
+INSTALARE UPDATE
+1. Inchide complet AstralNetwork Launcher.
+2. Deschide folderul launcherului EXISTENT, cel care contine package.json.
+3. Extrage arhiva ZIP de actualizare DIRECT in acel folder. In ZIP, calea este src/renderer/... (nu un folder suplimentar AstralNetwork-Launcher).
+4. Accepta inlocuirea fisierelor.
+5. Deschide cu npm start.
+
+IMPORTANT: Nu sterge node_modules si nu sterge folderul cu versiunile Minecraft din AppData.
+
+VALIDARE
+- Verificare sintaxa JavaScript reusita.
+- 46 teste automate existente trecute.
+- Verificare vizuala in Chromium la 1214x658, 1536x936, 1024x768, 900x650, 744x512, 640x430.
+- Nu este un test de pornire reala a jocului pe Windows; nu sunt promise garantii de instalare pentru toate modloaderele.

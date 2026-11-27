@@ -1,0 +1,11 @@
+AstralNetwork Launcher v1.4.4 – WINDOW FRAME POLISH
+
+- Contur discret, unitar, pe toate cele patru laturi.
+- Colțuri exterioare cu aceeași rază și efect fin de lumină.
+- Corectarea bordurii duble de lângă meniul lateral.
+- Spațiere de 8 px deasupra conținutului Acasă și aliniere cu cardurile din dreapta.
+- În modul maximizat, conturul se elimină (fără benzi artificiale la marginea ecranului).
+- Responsive pentru dimensiuni mici, fără a activa scroll-ul pe pagina Acasă.
+- Nu sunt schimbări în instalarea Minecraft, Java sau integrarea Discord.
+
+Compilare: CONSTRUIESTE-EXE.bat. Installerul apare în dist după build reușit.

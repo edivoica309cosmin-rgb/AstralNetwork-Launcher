@@ -1,0 +1,168 @@
+/* AstralNetwork 1.4.0 — meniu lateral consecvent, fără decupaje.
+   Separă clar navigarea de cardul de stare și păstrează modul compact la ferestre mici. */
+:root { --mc-sidebar: 214px; }
+.sidebar {
+  padding: 13px 11px 10px !important;
+  background: linear-gradient(180deg, #160e25 0%, #0f0a1a 75%, #190d29 100%) !important;
+  border-right: 1px solid #4a2b63 !important;
+}
+.nav-list {
+  gap: 3px !important;
+  flex: 0 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  padding: 0 0 3px !important;
+}
+.nav-list::-webkit-scrollbar { display: none !important; }
+.sidebar .nav-item,
+.sidebar .nav-item[data-page="performance"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: clamp(33px, 5.85dvh, 44px) !important;
+  min-height: 33px !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 25px minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: start !important;
+  column-gap: 11px !important;
+  text-align: left !important;
+  border-radius: 10px !important;
+  font-size: clamp(12.5px, 1vw, 14px) !important;
+  line-height: 1.15 !important;
+  font-weight: 680 !important;
+  white-space: nowrap !important;
+  color: #d8cae7 !important;
+  background: transparent !important;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease !important;
+}
+.sidebar .nav-item svg,
+.sidebar .nav-item[data-page="performance"] svg {
+  width: 21px !important;
+  height: 21px !important;
+  flex: none !important;
+  align-self: center !important;
+  justify-self: center !important;
+  color: #bd94dc !important;
+}
+.sidebar .nav-item span:not(.nav-dot) {
+  display: block !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.sidebar .nav-item:not(.active):hover {
+  background: #a846ec24 !important;
+  border-color: #9953c347 !important;
+  color: #fff !important;
+  transform: none !important;
+}
+.sidebar .nav-item:focus-visible { outline: 2px solid #d29bff !important; outline-offset: -2px !important; }
+.sidebar .nav-item.active,
+body .sidebar .nav-item.active {
+  color: #fff !important;
+  background: linear-gradient(100deg, var(--ev-accent2, #7926b7), var(--ev-accent, #ad3df1)) !important;
+  border-color: #b960f2 !important;
+  box-shadow: 0 4px 18px var(--ev-glow, #982deb5c), inset 0 1px 0 #ffffff33 !important;
+}
+.sidebar .nav-item.active svg { color: #fff !important; }
+.sidebar .nav-item .nav-dot { display: none !important; }
+.nav-divider {
+  display: block !important;
+  width: auto !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  flex: 0 0 1px !important;
+  margin: 7px 12px 6px !important;
+  background: linear-gradient(90deg, transparent, #67417e 22%, #67417e 78%, transparent) !important;
+}
+/* Baza vizuală nu mai stă lipită de meniul Setări. */
+.sidebar-bottom {
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #523064 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  flex: 0 1 auto !important;
+  background: linear-gradient(180deg, #25103955, #1a0d2b66) !important;
+  border-radius: 10px !important;
+}
+.sidebar-block {
+  display: block !important;
+  height: clamp(53px, 13.1dvh, 102px) !important;
+  min-height: 0 !important;
+  flex: 0 1 auto !important;
+  width: 100% !important;
+  margin: 0 !important;
+  transform: none !important;
+  filter: none !important;
+  background: url('assets/approved-grass.webp') center center / auto 100% no-repeat !important;
+}
+.sidebar-bottom-meta {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 5px 8px 6px !important;
+  font-size: 10px !important;
+  gap: 4px !important;
+}
+.sidebar-bottom-meta span:last-child { display: inline-flex !important; align-items: center !important; }
+.sidebar-bottom-meta i { flex: 0 0 8px !important; }
+@media (max-width: 1350px) {
+  :root { --mc-sidebar: 188px; }
+  .sidebar { padding: 12px 9px 9px !important; }
+  .sidebar .nav-item,
+  .sidebar .nav-item[data-page="performance"] {
+    padding: 0 9px !important;
+    grid-template-columns: 23px minmax(0, 1fr) !important;
+    column-gap: 9px !important;
+    font-size: 13px !important;
+  }
+  .sidebar .nav-item svg { width: 20px !important; height: 20px !important; }
+}
+@media (max-width: 1040px) {
+  :root { --mc-sidebar: 62px; }
+  .sidebar { padding: 10px 5px !important; }
+  .nav-list { width: 100% !important; align-items: center !important; }
+  .sidebar .nav-item,
+  .sidebar .nav-item[data-page="performance"] {
+    width: 49px !important;
+    height: clamp(33px, 5.85dvh, 44px) !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    grid-template-columns: none !important;
+  }
+  .sidebar .nav-item svg { width: 23px !important; height: 23px !important; }
+  .sidebar .nav-item span:not(.nav-dot), .sidebar .nav-item .nav-dot { display: none !important; }
+  .nav-divider { width: 34px !important; margin: 7px auto 6px !important; }
+  .sidebar-bottom { width: 100% !important; margin-top: auto !important; padding-top: 6px !important; }
+  .sidebar-block { display: block !important; height: 43px !important; width: 100% !important; margin: 0 !important; background-size: auto 100% !important; }
+  .sidebar-bottom-meta { display: none !important; }
+}
+@media (max-width: 760px) {
+  :root { --mc-sidebar: 54px; }
+  .sidebar { padding: 9px 3px !important; }
+  .sidebar .nav-item,
+  .sidebar .nav-item[data-page="performance"] { width: 46px !important; }
+}
+@media (max-height: 550px) {
+  .sidebar { padding-top: 7px !important; }
+  .sidebar .nav-item, .sidebar .nav-item[data-page="performance"] { height: 33px !important; }
+  .nav-divider { margin-top: 4px !important; margin-bottom: 3px !important; }
+  .sidebar-block { height: 49px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item { transition: none !important; }
+}
+body.reduce-motion .sidebar .nav-item { transition: none !important; }
