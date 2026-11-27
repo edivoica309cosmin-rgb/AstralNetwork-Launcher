@@ -1,6 +1,6 @@
 {
   "name": "astralnetwork-launcher",
-  "version": "1.4.6",
+  "version": "1.4.7",
   "description": "AstralNetwork Launcher - Minecraft Java Edition desktop launcher",
   "main": "src/main/main.js",
   "author": "AstralNetwork",

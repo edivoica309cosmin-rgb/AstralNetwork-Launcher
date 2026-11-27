@@ -9,7 +9,7 @@ const read = p => fs.readFileSync(path.join(root, p));
 const conf = pkg.build.nsis;
 
 test('Premium setup keeps the existing Windows app identity, migration and assisted NSIS flow', () => {
-  assert.equal(pkg.version, '1.4.6');
+  assert.equal(pkg.version, '1.4.7');
   assert.equal(pkg.build.appId, 'ro.mythralcraft.launcher');
   assert.equal(conf.oneClick, false);
   assert.equal(conf.allowToChangeInstallationDirectory, true);
@@ -51,6 +51,6 @@ test('Setup is branded using an NSIS include rather than replacing default insta
 });
 
 test('Windows build script and visible UI version match the premium installer', () => {
-  assert.match(read('CONSTRUIESTE-EXE.bat').toString(), /1\.4\.6-Setup\.exe/);
-  assert.match(read('src/renderer/index.html').toString(), /Launcher v1\.4\.6/);
+  assert.match(read('CONSTRUIESTE-EXE.bat').toString(), /1\.4\.7-Setup\.exe/);
+  assert.match(read('src/renderer/index.html').toString(), /Launcher v1\.4\.7/);
 });

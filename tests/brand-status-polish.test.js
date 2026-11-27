@@ -31,8 +31,8 @@ test('Stilul nou se încarcă ultimul, păstrând pagina Acasă și sistemul Dis
   assert.match(css, /@media \(max-height:620px\)/);
 });
 test('Versiunea aplicației și etichetele vizibile sunt sincronizate', () => {
-  assert.equal(pkg.version, '1.4.6');
-  assert.match(html, /Launcher v1\.4\.6/);
-  assert.match(html, /Launcher: v1\.4\.6/);
-  assert.match(html, /GAMING PREMIUM · 1\.4\.6/);
+  assert.equal(pkg.version, '1.4.7');
+  assert.match(html, /Launcher v1\.4\.7/);
+  assert.match(html, /Launcher: v1\.4\.7/);
+  assert.match(html, /GAMING PREMIUM · 1\.4\.7/);
 });

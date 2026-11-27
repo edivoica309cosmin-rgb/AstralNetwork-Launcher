@@ -14,3 +14,5 @@ body{--studio-speed: .25s}body[data-speed=slow]{--studio-speed:.48s}body[data-sp
 body.reduce-motion .studio-page-enter,body.reduce-motion .studio-dialog,body.reduce-motion .update-orb{animation:none!important}@media(prefers-reduced-motion:reduce){.studio-page-enter,.studio-dialog,.update-orb{animation:none!important}}
 
 #update-progress{margin:12px 0}#update-percent{width:100%;accent-color:var(--accent,#a78bfa)}
+
+#skin-local-panel:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;width:100%;justify-content:center} #skin-local-profile{min-width:0;max-width:100%;flex:1 1 150px} #skin-local-panel[hidden]{display:none!important}

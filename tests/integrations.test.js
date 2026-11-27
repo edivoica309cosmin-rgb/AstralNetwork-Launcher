@@ -202,3 +202,41 @@ test('Java: cand mutarea si copierea la destinatia fixa esueaza EPERM, se instal
     assert.match(progress.join(' '), /locație nouă/);
   } finally { await fs.rm(root, { recursive: true, force: true }); }
 });
+
+test('Skin local: păstrează config, folosește numele jucătorului și schimbă modelul fără duplicat', async () => {
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'astral-local-skin-'));
+  try {
+    const png=path.join(root,'test.png');await fs.writeFile(png,fakeSkin());
+    const skins=new SkinManager(root), a=await skins.addFile(png,'classic'), b=await skins.addFile(png,'slim');
+    const game=path.join(root,'instance'), dir=path.join(game,'CustomSkinLoader');
+    await fs.mkdir(dir,{recursive:true});
+    const conf=path.join(dir,'CustomSkinLoader.json');
+    await fs.writeFile(conf,JSON.stringify({cacheExpiry:30,loadlist:[{name:'Mojang',type:'MojangAPI'}]}));
+    await skins.applyLocal(a.id,game,'Player_1');
+    await skins.applyLocal(a.id,game,'Player_2');
+    await skins.applyLocal(b.id,game,'Player_1');
+    assert.deepEqual(await fs.readFile(path.join(dir,'AstralNetwork','slim','Player_1.png')),fakeSkin());
+    await assert.rejects(fs.stat(path.join(dir,'AstralNetwork','classic','Player_1.png')), /ENOENT/);
+    assert.deepEqual(await fs.readFile(path.join(dir,'AstralNetwork','classic','Player_2.png')),fakeSkin());
+    const config=JSON.parse(await fs.readFile(conf,'utf8'));
+    assert.equal(config.cacheExpiry,30);assert.equal(config.loadlist.length,3);
+    assert.equal(config.loadlist[0].skin,'AstralNetwork/classic/{USERNAME}.png');
+    assert.equal(config.loadlist[1].model,'slim');assert.equal(config.loadlist[2].name,'Mojang');
+    await assert.rejects(skins.applyLocal(a.id,game,'../bad'),/Nume Minecraft invalid/);
+  }finally{await fs.rm(root,{recursive:true,force:true});}
+});
+test('Skin Microsoft: multipart oficial, token în header, refuză răspunsurile eșuate',async()=>{
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'astral-skin-api-'));
+  try{
+    const file=path.join(root,'skin.png');await fs.writeFile(file,fakeSkin());
+    const manager=new SkinManager(root), skin=await manager.addFile(file,'slim');
+    const fetcher=async(url,opts)=>{
+      assert.equal(url,'https://api.minecraftservices.com/minecraft/profile/skins');
+      assert.equal(opts.headers.Authorization,'Bearer test-token');assert.equal(opts.redirect,'error');
+      assert.equal(opts.body.get('variant'),'slim');assert.equal(opts.body.get('file').type,'image/png');
+      return {ok:true};
+    };
+    assert.equal(await manager.uploadToMinecraft(skin.id,'test-token',fetcher),true);
+    await assert.rejects(manager.uploadToMinecraft(skin.id,'test-token',async()=>({ok:false,status:401})),/HTTP 401/);
+  }finally{await fs.rm(root,{recursive:true,force:true});}
+});

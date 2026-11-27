@@ -2,10 +2,10 @@
 chcp 65001 >nul
 setlocal EnableExtensions
 cd /d "%~dp0"
-title AstralNetwork v1.4.6 - Build Windows (NPM RESET)
+title AstralNetwork v1.4.7 - Build Windows (NPM RESET)
 
 echo ==============================================
-echo  ASTRALNETWORK v1.4.6 - MODERN ANIMATED SETUP - FIX LOCATIE
+echo  ASTRALNETWORK v1.4.7 - MODERN ANIMATED SETUP - FIX LOCATIE
 echo ==============================================
 echo.
 echo [1/5] Refac dependintele npm si lock-ul cu SHA512 valid...
@@ -38,8 +38,8 @@ if errorlevel 1 goto failed
 
 echo.
 echo [OK] Installerul este in folderul dist.
-echo [OK] Installer modern: AstralNetwork-Launcher-1.4.6-ModernSetup.exe
-echo [INFO] Motor NSIS de rezerva: AstralNetwork-Launcher-1.4.6-Setup.exe
+echo [OK] Installer modern: AstralNetwork-Launcher-1.4.7-ModernSetup.exe
+echo [INFO] Motor NSIS de rezerva: AstralNetwork-Launcher-1.4.7-Setup.exe
 pause
 exit /b 0
 

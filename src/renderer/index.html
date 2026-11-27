@@ -45,7 +45,7 @@
     <header class="app-titlebar">
       <div class="brand">
         <div class="logo-mark"><span class="logo-crown">✦</span><strong>A</strong></div>
-        <div class="brand-copy"><span class="brand-name">AstralNetwork</span><small>Launcher v1.4.6</small></div>
+        <div class="brand-copy"><span class="brand-name">AstralNetwork</span><small>Launcher v1.4.7</small></div>
       </div>
       
       <button type="button" id="command-open" class="studio-title-button" title="Command Center (Ctrl+K)" aria-label="Command Center"><svg><use href="#i-terminal"/></svg><span>Comenzi</span><kbd>Ctrl K</kbd></button><button type="button" id="update-open" class="studio-title-button" title="Actualizări" aria-label="Actualizări"><svg><use href="#i-refresh"/></svg><i id="update-dot" hidden></i></button>
@@ -80,7 +80,7 @@
             <div class="astral-status-art" aria-hidden="true"></div>
             <div class="astral-status-copy"><strong>Pregătit de joc</strong><small>Minecraft Launcher</small></div>
           </div>
-          <div class="sidebar-bottom-meta astral-status-footer"><span class="astral-status-version">v1.4.6</span><span class="astral-status-live"><i aria-hidden="true"></i> Launcher activ</span></div>
+          <div class="sidebar-bottom-meta astral-status-footer"><span class="astral-status-version">v1.4.7</span><span class="astral-status-live"><i aria-hidden="true"></i> Launcher activ</span></div>
         </div>
       </aside>
 
@@ -107,7 +107,7 @@
             <div class="surface news-panel">
               <div class="panel-title"><h3><svg class="purple-icon"><use href="#i-megaphone"/></svg> Noutăți & Update-uri</h3><button class="tiny-link" data-page="versions">Versiuni <svg><use href="#i-arrow"/></svg></button></div>
               <div class="news-list">
-                <div class="news-item"><div class="news-thumb news-thumb-logo"><div class="logo-mark mini"><span class="logo-crown">✦</span><strong>A</strong></div></div><div class="news-text"><strong>AstralNetwork v1.4.6 · Studio Experience</strong><span>Theme Studio, monitorizare sistem, skin-uri 3D și Command Center.</span></div><div class="news-meta"><span class="news-chip">NOU</span><span class="news-date">24 Noi 2026</span></div></div>
+                <div class="news-item"><div class="news-thumb news-thumb-logo"><div class="logo-mark mini"><span class="logo-crown">✦</span><strong>A</strong></div></div><div class="news-text"><strong>AstralNetwork v1.4.7 · Skin Update</strong><span>Aplicare skin în joc pentru profiluri compatibile.</span></div><div class="news-meta"><span class="news-chip">NOU</span><span class="news-date">27 Noi 2026</span></div></div>
                 <div class="news-item"><img src="assets/winter-event.webp" alt="Peisaj Minecraft de iarnă"/><div class="news-text"><strong>Lumea ta, stilul tău</strong><span>Descoperă moduri și texturi pentru profilul tău.</span></div><div class="news-meta"><span class="news-chip green">MODURI</span></div></div>
                 <div class="news-item"><img src="assets/patch-world.webp" alt="Construcție Minecraft"/><div class="news-text"><strong>Pregătit de multiplayer</strong><span>Adaugă serverul și invitația Discord în Servere.</span></div><div class="news-meta"><span class="news-chip">SERVER</span></div></div>
               </div>
@@ -132,13 +132,14 @@
                 <button id="skin-choose" class="btn btn-glass" disabled>Setează în bibliotecă</button>
                 <button id="skin-upload" class="btn btn-primary" disabled>Aplică pe cont Microsoft</button>
               </div>
-              <small class="skin-disclaimer">Cont Microsoft: skin-ul se încarcă în profilul oficial Minecraft. Cont Offline: skin-ul rămâne salvat local; Vanilla nu îl afișează automat în joc.</small>
+              <div id="skin-local-panel" hidden><label class="hint" for="skin-local-profile">Profil pentru skin local</label><select id="skin-local-profile" aria-label="Profil Minecraft pentru skin local"></select><button id="skin-local-apply" class="btn btn-primary" disabled>Aplică în joc (local)</button></div>
+              <small class="skin-disclaimer">Microsoft: aplicare pe contul oficial. Offline: aplicare locală prin CustomSkinLoader pe profiluri compatibile; ceilalți jucători nu îl văd automat. Vanilla / OptiFine standalone nu sunt suportate în modul local.</small>
             </div>
             <div class="surface skin-library">
               <div class="skin-library-header"><div><span class="section-eyebrow">SKIN LIBRARY</span><h2>Biblioteca mea</h2><p>Stilul tău, aventura ta.</p></div><button id="skin-refresh" class="btn btn-outline">Reîncarcă</button></div>
               <div class="skin-import"><label><span>Modelul brațelor</span><select id="skin-model"><option value="classic">Classic · Steve</option><option value="slim">Slim · Alex</option></select></label><button id="skin-import" class="btn btn-primary"><svg><use href="#i-download"/></svg> Importă skin PNG</button></div>
               <div id="skins-list" class="skin-list"><div class="empty-state">Nu există skin-uri salvate.</div></div>
-              <p class="hint">Imaginile trebuie să aibă 64×64 px. Nu trimitem skin-uri pe niciun server fără să apeși „Aplică pe cont Microsoft”.</p>
+              <p class="hint">Imaginile trebuie să aibă 64×64 px. Skin-ul local rămâne pe calculator. Pentru contul Microsoft, folosește butonul de aplicare oficială.</p>
             </div>
           </div>
         </section>
@@ -197,7 +198,7 @@
 
 
         <section id="page-performance" class="page content-page evolution-page">
-          <div class="page-intro evolution-intro"><div><span class="eyebrow">ASTRAL PERFORMANCE MODE</span><h1>Putere pentru jocul tău <span class="electric">⚡</span></h1><p>Alocare RAM inteligentă, diagnostic hardware și moduri opționale compatibile cu profilul.</p></div><span class="evolution-badge">v1.4.6 / CORE</span></div>
+          <div class="page-intro evolution-intro"><div><span class="eyebrow">ASTRAL PERFORMANCE MODE</span><h1>Putere pentru jocul tău <span class="electric">⚡</span></h1><p>Alocare RAM inteligentă, diagnostic hardware și moduri opționale compatibile cu profilul.</p></div><span class="evolution-badge">v1.4.7 / CORE</span></div>
           <div class="performance-hero surface">
             <div><span class="section-eyebrow">SISTEMUL TĂU, ÎN TIMP REAL</span><h2 id="perf-device-title">Se citesc resursele...</h2><p id="perf-device-subtitle">Monitorizare RAM sistem și procesor. Fără intervenții în Windows.</p></div>
             <div class="perf-orbit" aria-hidden="true"><div>⚡</div><span>ASTRAL</span></div>
@@ -290,7 +291,7 @@
           <div class="widget-heading"><span class="pulse-icon">∿</span> Status Launcher</div>
           <div class="status-row"><span class="status-icon" id="status-minecraft">✓</span><span id="status-minecraft-text">Verific versiuni...</span></div>
           <div class="status-row"><span class="status-icon" id="status-java">✓</span><span id="status-java-text">Verific Java...</span></div>
-          <div class="status-row"><span class="status-icon good">✓</span><span>Launcher: v1.4.6</span></div>
+          <div class="status-row"><span class="status-icon good">✓</span><span>Launcher: v1.4.7</span></div>
         </div>
         
       </aside>
@@ -300,7 +301,7 @@
   <div id="astral-splash" class="astral-splash" aria-hidden="true">
     <div class="astral-splash-card">
       <div class="astral-splash-symbol"><div class="splash-orbit"></div><div class="splash-orbit second"></div><img src="assets/astral-emblem.svg" alt=""/></div>
-      <strong>AstralNetwork</strong><small>GAMING PREMIUM · 1.4.6</small>
+      <strong>AstralNetwork</strong><small>GAMING PREMIUM · 1.4.7</small>
       <div class="astral-splash-line" aria-hidden="true"><i></i></div><span class="splash-caption">INTRĂ ÎN UNIVERSUL ASTRAL</span>
     </div>
   </div>
@@ -321,7 +322,7 @@
     <div class="dc-current"><div class="dc-current-head"><strong id="dc-label">Nicio operație activă</strong><span id="dc-percent">—</span></div><p id="dc-detail">Instalează o versiune, Java sau un mod pentru a urmări progresul.</p><div id="dc-track" class="dc-track" role="progressbar" aria-label="Progres fișier"><span id="dc-fill"></span></div><div class="dc-foot"><span id="dc-size">—</span><span id="dc-file">Date în timp real</span></div></div>
     <div class="dc-history-head"><h3>Activitate recentă</h3><button id="dc-clear" type="button" class="dc-clear">Golește istoricul</button></div><div id="dc-history" class="dc-history"></div><p class="dc-note">Progres pe etape pentru operațiile fără telemetrie de transfer. Istoricul se păstrează în sesiunea curentă.</p>
   </dialog>
-  <dialog id="update-center" class="studio-dialog" aria-labelledby="update-title"><header class="dc-header"><div class="dc-icon"><svg><use href="#i-refresh"/></svg></div><div><span class="dc-eyebrow">ASTRAL CORE / RELEASE CHANNEL</span><h2 id="update-title">Update Center</h2><p>Descarcă versiunile stabile și actualizează launcherul.</p></div><button id="update-close" class="dc-close" aria-label="Închide">×</button></header><div class="update-hero" id="update-hero" data-status="idle"><div class="update-orb"><svg><use href="#i-refresh"/></svg></div><div><small id="update-state">NEVERIFICAT</small><h3 id="update-message" role="status">Verifică dacă există o versiune nouă.</h3><p id="update-detail">Canal GitHub Releases · stabil</p></div></div><div class="studio-versions"><div><small>VERSIUNE INSTALATĂ</small><strong id="update-current">v1.4.6</strong></div><div><small>ULTIMA VERSIUNE</small><strong id="update-latest">—</strong></div></div><label class="studio-check"><input id="update-auto" type="checkbox"/> Verifică și descarcă automat la pornire</label><div id="update-progress" hidden><progress id="update-percent" max="100" value="0"></progress><p id="update-transfer" class="hint"></p></div><div id="update-notes" class="update-notes" hidden></div><div class="studio-dialog-actions"><button id="update-check" class="btn btn-primary">Verifică actualizări</button><button id="update-install" class="btn btn-primary" hidden>Repornește și instalează</button><button id="update-release" class="btn btn-outline">Deschide GitHub Releases</button></div><p class="hint">Actualizarea se descarcă automat. Instalează după ce închizi Minecraft. Pentru versiunea din sursă, folosește GitHub Releases.</p></dialog>
+  <dialog id="update-center" class="studio-dialog" aria-labelledby="update-title"><header class="dc-header"><div class="dc-icon"><svg><use href="#i-refresh"/></svg></div><div><span class="dc-eyebrow">ASTRAL CORE / RELEASE CHANNEL</span><h2 id="update-title">Update Center</h2><p>Descarcă versiunile stabile și actualizează launcherul.</p></div><button id="update-close" class="dc-close" aria-label="Închide">×</button></header><div class="update-hero" id="update-hero" data-status="idle"><div class="update-orb"><svg><use href="#i-refresh"/></svg></div><div><small id="update-state">NEVERIFICAT</small><h3 id="update-message" role="status">Verifică dacă există o versiune nouă.</h3><p id="update-detail">Canal GitHub Releases · stabil</p></div></div><div class="studio-versions"><div><small>VERSIUNE INSTALATĂ</small><strong id="update-current">v1.4.7</strong></div><div><small>ULTIMA VERSIUNE</small><strong id="update-latest">—</strong></div></div><label class="studio-check"><input id="update-auto" type="checkbox"/> Verifică și descarcă automat la pornire</label><div id="update-progress" hidden><progress id="update-percent" max="100" value="0"></progress><p id="update-transfer" class="hint"></p></div><div id="update-notes" class="update-notes" hidden></div><div class="studio-dialog-actions"><button id="update-check" class="btn btn-primary">Verifică actualizări</button><button id="update-install" class="btn btn-primary" hidden>Repornește și instalează</button><button id="update-release" class="btn btn-outline">Deschide GitHub Releases</button></div><p class="hint">Actualizarea se descarcă automat. Instalează după ce închizi Minecraft. Pentru versiunea din sursă, folosește GitHub Releases.</p></dialog>
   <dialog id="command-center" class="studio-dialog command-dialog" aria-labelledby="command-title"><header class="dc-header"><div class="dc-icon"><svg><use href="#i-terminal"/></svg></div><div><span class="dc-eyebrow">ASTRAL / QUICK ACCESS</span><h2 id="command-title">Command Center</h2><p>Caută și deschide rapid o funcție.</p></div><button id="command-close" class="dc-close" aria-label="Închide">×</button></header><input id="command-query" type="search" placeholder="Caută: skin, Java, performanță..." aria-label="Caută comandă" autocomplete="off"/><div id="command-results" class="command-results" role="group" aria-label="Comenzi disponibile"></div><div class="command-footer"><span>↑ ↓ Navighează · Enter Deschide</span><span>Esc Închide</span></div></dialog>
   <script src="skin3d.js"></script><script src="app.js"></script>
 </body>

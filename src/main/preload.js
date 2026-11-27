@@ -2,7 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 const methods = [
-  'state', 'system-meter', 'check-update', 'update-state', 'install-update', 'open-releases', 'versions', 'java-status', 'performance-info', 'install-java', 'compatibility', 'skins', 'import-skin', 'skin-preview', 'choose-skin', 'remove-skin', 'upload-skin', 'diagnostics', 'copy-diagnostics', 'open-logs', 'login', 'offline-login', 'logout', 'save-settings',
+  'state', 'system-meter', 'check-update', 'update-state', 'install-update', 'open-releases', 'versions', 'java-status', 'performance-info', 'install-java', 'compatibility', 'skins', 'import-skin', 'skin-preview', 'choose-skin', 'remove-skin', 'upload-skin', 'apply-local-skin', 'diagnostics', 'copy-diagnostics', 'open-logs', 'login', 'offline-login', 'logout', 'save-settings',
   'pick-java', 'pick-optifine', 'install', 'launch', 'mods', 'add-mods',
   'remove-mod', 'textures', 'remove-texture', 'curseforge-status', 'set-curseforge-key', 'search-content', 'install-content', 'open-mods', 'open-textures', 'add-textures', 'open-game-folder', 'server-status',
   'open-external', 'discord-select-profile', 'discord-refresh', 'minimize', 'maximize', 'close'

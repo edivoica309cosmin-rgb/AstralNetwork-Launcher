@@ -412,6 +412,15 @@
     }
     $('skin-choose').disabled = !state.skinFocusId;
     $('skin-upload').disabled = !state.skinFocusId || state.account?.type !== 'Microsoft' || state.busy;
+    const local = state.account?.type === 'Offline';
+    $('skin-local-panel').hidden = !local;
+    const select = $('skin-local-profile'), prior = select.value;
+    const compatible = state.profiles.filter(p => ['fabric','forge','neoforge'].includes(p.loader));
+    select.innerHTML = compatible.length ? compatible.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('') : '<option value="">Instalează un profil compatibil</option>';
+    if (compatible.some(p=>p.id===prior)) select.value=prior;
+    else if (compatible.some(p=>p.id===state.selectedId)) select.value=state.selectedId;
+    $('skin-local-apply').disabled = !local || !state.skinFocusId || !select.value || state.busy || !!state.activeProfile;
+
   }
   function paintSkin(dataUrl, model) { skinViewer.load(dataUrl,model); }
   async function focusSkin(id) {
@@ -721,7 +730,14 @@
   bind('skin-choose','click',async () => {
     if(!state.skinFocusId) return;
     const ok=await task(() => run('chooseSkin',state.skinFocusId));
-    if (ok) { await task(updateState); await task(refreshSkins); toast('Skin selectat local. Pentru modul Offline, Vanilla nu îl afișează automat în joc.'); }
+    if (ok) { await task(updateState); await task(refreshSkins); toast('Skin salvat. Folosește butonul de aplicare în joc pentru contul și profilul ales.'); }
+  });
+  bind('skin-local-apply','click',async () => {
+    const profileId=$('skin-local-profile').value;
+    if(!state.skinFocusId || !profileId) return;
+    if(!window.confirm('Aplici skin-ul local pe profilul ales? Dacă lipsește, se instalează CustomSkinLoader din Modrinth. Skin-ul local este destinat clientului tău; ceilalți jucători nu îl văd automat.')) return;
+    const ok=await task(()=>run('applyLocalSkin',{id:state.skinFocusId,profileId}));
+    if(ok){await task(updateState);await task(refreshSkins);toast('Skin pregătit. Pornește profilul ales și verifică prin F5.');}
   });
   bind('skin-upload','click',async () => {
     if(!state.skinFocusId) return;

@@ -851,11 +851,45 @@ class Engine {
     this.emit('state', this.state());
     return true;
   }
+  async applyLocalSkin({ id, profileId } = {}) {
+    if (this.account?.type !== 'Offline') throw new Error('Aplicarea locală este destinată profilului Offline.');
+    if (this.busy || this.process?.exitCode === null) throw new Error('Închide Minecraft și așteaptă terminarea instalărilor.');
+    const profile = this.profile(profileId);
+    if (!['fabric','forge','neoforge'].includes(profile.loader)) throw new Error('Alege un profil Fabric, Forge sau NeoForge compatibil. Vanilla și OptiFine standalone nu încarcă acest mod.');
+    if (!this.isInstalled(profile.versionId)) throw new Error('Instalează mai întâi profilul Minecraft.');
+    const account = this.account;
+    this.busy = true; this.emit('state', this.state());
+    try {
+      await this.skins.selected(id);
+      const mods = await this.mods(profile.id);
+      if (!mods.some(name => /custom.?skin.?loader.*\.jar$/i.test(name))) {
+        this.progress('Instalez CustomSkinLoader compatibil din Modrinth...');
+        await this.catalog.install({source:'modrinth',kind:'mod',id:'customskinloader',profileId:profile.id});
+      }
+      if (this.account !== account) throw new Error('Contul s-a schimbat. Repetă aplicarea.');
+      await this.skins.applyLocal(id, this.gameFolder(profile), account.name);
+      this.store.updateSettings({selectedSkinId:id});
+      this.progress('Skin pregătit local. Pornește profilul ales și verifică în joc cu F5.',100);
+      return true;
+    } catch (error) {
+      this.log('SKIN LOCAL: ' + normalizedError(error)); throw error;
+    } finally {this.busy=false; this.emit('state',this.state());}
+  }
   async uploadSkin(id) {
     if (this.account?.type !== 'Microsoft' || !this.token) throw new Error('Încărcarea skin-ului în joc necesită un cont Microsoft cu Minecraft Java Edition.');
     if (this.busy) throw new Error('O instalare este deja în curs.');
     this.busy = true; this.emit('state', this.state());
     try {
+      const account = this.account;
+      const xbox = this.xbox;
+      if (xbox) {
+        this.progress('Reînnoiesc sesiunea Minecraft...');
+        await xbox.refresh();
+        const mc = await xbox.getMinecraft();
+        if (this.account !== account || this.xbox !== xbox || !mc?.mcToken || mc?.profile?.id !== account.id) throw new Error('Sesiune schimbată sau expirată. Reconectează contul Microsoft.');
+        this.token = mc.mcToken;
+        try { this.store.saveRefreshToken(xbox.save()); } catch { this.log('Sesiunea nu a putut fi salvată criptat.'); }
+      }
       this.progress('Trimit skin-ul prin API-ul oficial Minecraft...');
       await this.skins.uploadToMinecraft(id, this.token);
       this.store.updateSettings({ selectedSkinId: id });

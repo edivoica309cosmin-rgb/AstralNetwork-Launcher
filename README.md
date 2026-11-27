@@ -124,3 +124,7 @@ La compilare, rebuild-ul modulelor native este dezactivat: integrarea RPC folose
 ## v1.3.2 — distribuire publică
 
 Pentru configurarea imaginii din Discord Rich Presence și construirea unui instalator Windows folosind GitHub Actions sau `CONSTRUIESTE-EXE.bat`, vezi `PUBLICARE-WINDOWS.md`. ID-ul Discord este integrat; imaginea trebuie încărcată separat în Discord Developer Portal sub cheia `astralnetwork`. Dacă nu este disponibilă imaginea, activitatea text rămâne funcțională. Testarea reală pe Windows este încă necesară.
+
+## 1.4.7 – Skin Update
+
+Vezi [SKIN-UPDATE-v1.4.7.md](SKIN-UPDATE-v1.4.7.md) pentru aplicarea skin-urilor și limitările profilurilor Offline.

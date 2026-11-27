@@ -69,6 +69,33 @@ class SkinManager {
     await fsp.rm(path.join(this.dir, id + '.png'), { force: true });
     return true;
   }
+  async applyLocal(id, gamePath, username) {
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(username)) throw new Error('Nume Minecraft invalid.');
+    const entry = await this.selected(id);
+    const bytes = await fsp.readFile(path.join(this.dir, id + '.png'));
+    inspectSkin(bytes);
+    const dir = path.join(gamePath, 'CustomSkinLoader');
+    const configPath = path.join(dir, 'CustomSkinLoader.json');
+    const variants = ['classic', 'slim'];
+    const sources = variants.map(model => ({ name: 'AstralNetwork-' + model, type: 'Legacy', checkPNG: true,
+      skin: 'AstralNetwork/' + model + '/{USERNAME}.png', model: model === 'classic' ? 'auto' : 'slim' }));
+    let config;
+    try { config = JSON.parse(await fsp.readFile(configPath, 'utf8')); }
+    catch (err) {
+      if (err.code !== 'ENOENT') throw new Error('Configurația CustomSkinLoader nu poate fi citită. Repar-o înainte de aplicare.');
+      config = { loadlist: [{name:'Mojang',type:'MojangAPI',apiRoot:'https://api.mojang.com/',sessionRoot:'https://sessionserver.mojang.com/'}] };
+    }
+    if (!config || !Array.isArray(config.loadlist)) throw new Error('Configurație CustomSkinLoader invalidă.');
+    config.loadlist = [...sources, ...config.loadlist.filter(x => !sources.some(y => y.name === x?.name))];
+    await fsp.mkdir(path.join(dir, 'AstralNetwork', entry.variant), {recursive:true});
+    const dest = path.join(dir, 'AstralNetwork', entry.variant, username + '.png');
+    await fsp.writeFile(dest + '.tmp', bytes);
+    await fsp.rename(dest + '.tmp', dest);
+    for (const model of variants) if (model !== entry.variant) await fsp.rm(path.join(dir, 'AstralNetwork', model, username + '.png'), {force:true});
+    await fsp.writeFile(configPath + '.tmp', JSON.stringify(config, null, 2));
+    await fsp.rename(configPath + '.tmp', configPath);
+    return entry;
+  }
   async uploadToMinecraft(id, token, fetcher = fetch) {
     const entry = await this.selected(id);
     if (typeof token !== 'string' || token.length < 8) throw new Error('Conectează contul Microsoft cu licență Minecraft.');
@@ -78,7 +105,7 @@ class SkinManager {
     form.append('variant', entry.variant);
     form.append('file', new Blob([bytes], { type: 'image/png' }), 'skin.png');
     const response = await fetcher('https://api.minecraftservices.com/minecraft/profile/skins', {
-      method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: form,
+      method: 'POST', redirect: 'error', headers: { Authorization: `Bearer ${token}` }, body: form,
       signal: AbortSignal.timeout(45000)
     });
     if (!response.ok) throw new Error(`Minecraft nu a acceptat skin-ul (HTTP ${response.status}). Verifică sesiunea, licența și formatul PNG.`);

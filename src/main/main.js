@@ -137,6 +137,7 @@ app.whenReady().then(() => {
   handler('choose-skin', id => engine.chooseSkin(id));
   handler('remove-skin', id => engine.removeSkin(id));
   handler('upload-skin', id => engine.uploadSkin(id));
+  handler('apply-local-skin', options => engine.applyLocalSkin(options));
   handler('diagnostics', () => engine.diagnostics());
   handler('copy-diagnostics', () => { clipboard.writeText(engine.diagnostics().text); return true; });
   handler('open-logs', () => shell.openPath(path.dirname(engine.diagnostics().path)));
