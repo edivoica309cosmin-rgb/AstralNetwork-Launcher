@@ -2,11 +2,12 @@
 
 (() => {
   const backend = window.astral || null;
+  const eclipse=window.AstralEclipse;
   const $ = id => document.getElementById(id);
   const state = {
     account: null, settings: {}, profiles: [], versions: [],
     selectedId: '', busy: false, running: false, page: 'home',
-    optifineJar: '', logs: [], activeProfile: null, discordStatus: 'Dezactivat', refreshing: false, hardware: null, perfSuggestions: [], perfSuggestionProfile: '', skins: [], skinFocusId: '', catalog: { mods: {items:[],total:0,offset:0,loading:false}, textures:{items:[],total:0,offset:0,loading:false} }
+    optifineJar: '', logs: [], activeProfile: null, discordStatus: 'Dezactivat', refreshing: false, hardware: null, perfSuggestions: [], perfSuggestionProfile: '', skins: [], skinFocusId: '', catalog: { mods: {items:[],total:0,offset:0,loading:false}, textures:{items:[],total:0,offset:0,loading:false}, shaders:{items:[],total:0,offset:0,loading:false} }
   };
   const skinViewer = new window.AstralSkinViewer($('skin-canvas'),$('skin-spin'));
   const meterHistory={cpu:[],ram:[]};
@@ -20,6 +21,7 @@
     return state.settings.premiumEffects !== false && !state.settings.reduceMotion && !osReducedMotion.matches;
   }
   function toast(message, error = false) {
+    eclipse.notice(message,error);
     const stack = $('toast');
     const el = document.createElement('article');
     el.className = `astral-notification${error ? ' error' : ''}`;
@@ -64,6 +66,7 @@
     const t=op?.transfer;
     const known=!!t && Number.isFinite(t.total) && t.total>0 && t.bytes<=t.total;
     const percent=known ? Math.floor(t.bytes/t.total*100) : null;
+    eclipse.transfer(op,percent);
     $('download-indicator').hidden=!op;
     $('download-center-open').classList.toggle('has-transfer',!!op);
     $('dc-state').textContent=op ? (t && !t.done ? 'Descărcare' : 'Procesare') : 'Inactiv';
@@ -135,9 +138,10 @@
   }
   function icon(name) { return `<svg><use href="#i-${name}"/></svg>`; }
   function switchPage(id) {
-    if (!['home','versions','mods','textures','account','skins','servers','settings','performance','appearance'].includes(id)) return;
+    if (!['home','versions','mods','textures','shaders','account','skins','servers','settings','performance','appearance'].includes(id)) return;
     const previousPage=state.page;
     state.page = id;
+    eclipse.page(id);
     skinViewer.setVisible(id==='skins');
     document.querySelectorAll('.nav-item').forEach(b => { const active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current'); });
     document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === `page-${id}`));
@@ -146,6 +150,7 @@
     if (center) center.scrollTop = 0;
     if (id === 'mods') { refreshMods(); refreshCurseforgeStatus(); }
     if (id === 'textures') { refreshTextures(); refreshCurseforgeStatus(); }
+    if (id === 'shaders') { refreshShaders(); if (['fabric','forge','neoforge','optifine'].includes(profileForPage('shaders')?.loader) && !state.catalog.shaders.items.length) searchCatalog('shaders'); }
     if (id === 'skins') task(refreshSkins);
     if (id === 'servers') refreshServer();
     if (id === 'settings') refreshJava();
@@ -207,18 +212,18 @@
     const current = list.find(p => p.id === state.selectedId);
     $('profile-count').textContent = `${list.length} profil${list.length === 1 ? '' : 'uri'}`;
     $('profile-list').innerHTML = list.length ? list.map(profile => `<div class="profile-card"><div class="profile-cube">${profile.loader === 'optifine' ? '✦' : 'M'}</div><div class="profile-info"><strong>${escapeHtml(profile.name)}</strong><span>${escapeHtml(profile.versionId)} · ${profile.installed ? 'Instalat' : 'Lipsesc fișiere'} · date separate pentru moduri</span></div><button class="btn btn-glass profile-play" data-profile="${escapeHtml(profile.id)}" ${profile.installed ? '' : 'disabled'}>${icon('play')} Joacă</button></div>`).join('') : '<div class="empty-state">Nu ai încă niciun profil. Alege o versiune și apasă „Instalează versiunea”.</div>';
-    const selects = [$('quick-profile'), $('mods-profile'), $('textures-profile')];
+    const selects = [$('quick-profile'), $('mods-profile'), $('textures-profile'), $('shaders-profile')];
     selects.forEach(select => {
       const old = select.value;
       select.replaceChildren();
       if (!list.length) { select.add(new Option('Niciun profil instalat', '')); return; }
       list.forEach(p => select.add(new Option(p.name, p.id)));
-      select.value = list.find(p => p.id === old) ? old : state.selectedId;
+      select.value = select.id === 'quick-profile' ? state.selectedId : (list.find(p => p.id === old) ? old : state.selectedId);
     });
     $('quick-loader').textContent = current ? `${current.loader === 'vanilla' ? 'Vanilla · fără moduri' : `${current.loader[0].toUpperCase()}${current.loader.slice(1)} · profil independent`}` : 'Instalează o versiune pentru a începe';
     $('status-minecraft').className = 'status-icon ' + (list.some(p => p.installed) ? 'good' : 'warn');
     $('status-minecraft').textContent = list.some(p => p.installed) ? '✓' : '!';
-    $('status-minecraft-text').textContent = list.some(p => p.installed) ? 'Minecraft: Instalare OK' : 'Minecraft: neinstalat';
+    $('status-minecraft-text').textContent = list.some(p => p.installed) ? 'Instalat' : 'Neinstalat';
     renderPlayButtons(current);
     $('install-button').disabled = state.busy;
     $('install-button').innerHTML = `${icon('download')} ${state.busy ? 'Se instalează...' : 'Instalează versiunea'}`;
@@ -228,10 +233,11 @@
   }
   function renderPlayButtons(current=state.profiles.find(p=>p.id===state.selectedId)) {
     const mode=state.running?'running':launchingGame?'launching':state.busy?'busy':current?.installed?'ready':'missing';
-    const labels={running:'În joc',launching:'Pornire…',busy:'Se pregătește…',ready:'Joacă',missing:'Instalează un profil'};
+    eclipse.profile(current,mode);
+    const labels={running:'În joc',launching:'Pornire…',busy:'Se pregătește…',ready:'Joacă Minecraft',missing:'Instalează un profil'};
     const play=$('play-button'),hero=$('hero-launch');
     for(const button of [play,hero]) {button.dataset.playState=mode;button.setAttribute('aria-busy',String(mode==='launching'||mode==='busy'));}
-    play.disabled=mode!=='ready';
+    play.disabled=mode!=='ready' && mode!=='missing';
     hero.disabled=state.busy||state.running||launchingGame;
     $('promo-join').disabled=hero.disabled;
     play.innerHTML=`${icon(mode==='running'?'check':mode==='missing'?'download':'play')} <span>${labels[mode]}</span>`;
@@ -240,7 +246,7 @@
   function renderAccount() {
     const account = state.account;
     $('rail-account-name').textContent = account?.name || 'Neconectat';
-    $('rail-account-type').textContent = account ? (account.type === 'Offline' ? '● Offline · nickname' : 'Premium') : 'Alege un profil';
+    $('rail-account-type').textContent = account ? (account.type === 'Offline' ? '● Offline · nickname' : 'Premium') : 'Conectează contul';
     $('rail-account').dataset.accountType = account?.type || 'none';
     $('rail-avatar').textContent = account?.name?.slice(0, 1).toUpperCase() || '?';
     $('account-avatar').textContent = account?.name?.slice(0, 1).toUpperCase() || '?';
@@ -301,6 +307,7 @@
   }
   function renderAppearance() {
     applyAppearance();
+    eclipse.preferences(state.settings);
     const theme = document.body.dataset.theme;
     document.querySelectorAll('.theme-choice').forEach(button => {
       const selected = button.dataset.theme === theme;
@@ -554,10 +561,10 @@
       const status = await run('javaStatus');
       $('status-java').className = 'status-icon ' + (status.ok ? 'good' : 'warn');
       $('status-java').textContent = status.ok ? '✓' : '!';
-      $('status-java-text').textContent = status.ok ? 'Java: Configurat' : 'Java: instalare la nevoie';
+      $('status-java-text').textContent = status.ok ? 'Configurat' : 'La nevoie';
       $('java-quick-note').textContent = status.ok ? `Java ${status.java.major} disponibil` : 'Java se instalează la instalarea Minecraft';
       $('java-result').textContent = status.ok ? `${status.java.label} · ${status.java.path}` : status.message;
-    } catch (err) { $('status-java').className = 'status-icon warn'; $('status-java-text').textContent = 'Java: verificare eșuată'; $('java-quick-note').textContent = 'Verifică Java în Setări'; $('java-result').textContent = err.message; }
+    } catch (err) { $('status-java').className = 'status-icon warn'; $('status-java').textContent = '!'; $('status-java-text').textContent = 'Eroare'; $('java-quick-note').textContent = 'Verifică Java în Setări'; $('java-result').textContent = err.message; }
   }
   async function refreshServer() {
     const el = $('server-result');
@@ -586,6 +593,18 @@
       $('textures-list').innerHTML = files.length ? files.map(name => `<div class="file-row"><span>${icon('image')} ${escapeHtml(name)}</span><button class="remove-texture" data-file="${escapeHtml(name)}">Elimină</button></div>`).join('') : '<div class="empty-state">Nu există încă pachete .zip în acest profil.</div>';
     } catch(error) { $('textures-list').textContent = error.message; }
   }
+  async function refreshShaders() {
+    const id=$('shaders-profile').value;
+    if(!id){$('shaders-list').innerHTML='<div class="empty-state">Instalează un profil Minecraft compatibil.</div>';return;}
+    try {
+      const files=await run('shaders',id);
+      if ($('shaders-profile').value !== id) return;
+      $('shaders-list').innerHTML=files.length ? files.map(name=>`<div class="file-row"><span>${icon('shader')} ${escapeHtml(name)}</span><button class="remove-shader" data-file="${escapeHtml(name)}">Elimină</button></div>`).join('') : '<div class="empty-state">Nu există încă shadere în profil.</div>';
+    }catch(error){$('shaders-list').textContent=error.message;}
+  }
+  bind('shaders-profile','change',()=>{refreshShaders();searchCatalog('shaders');});
+  bind('open-shaders','click',()=>{const id=$('shaders-profile').value;if(id)task(()=>run('openShaders',id));});
+  bind('shaders-list','click',async event=>{const b=event.target.closest('.remove-shader');if(!b||!window.confirm(`Elimini ${b.dataset.file} din profil?`))return;await task(()=>run('removeShader',$('shaders-profile').value,b.dataset.file));await refreshShaders();});
   async function refreshCurseforgeStatus() {
     if (!backend) return;
     try {
@@ -604,22 +623,25 @@
     const profile = profileForPage(page);
     if (!profile) return toast('Instalează și selectează mai întâi un profil Minecraft.', true);
     if (page === 'mods' && !['forge','fabric','neoforge'].includes(profile.loader)) return toast('Modurile necesită un profil Fabric, Forge sau NeoForge.', true);
+    if (page === 'shaders' && !['fabric','forge','neoforge','optifine'].includes(profile.loader)) return toast('Alege un profil cu suport pentru shadere (Iris / OptiFine).',true);
     const source = $(page+'-source').value;
     const query = $(page+'-query').value.trim();
+    more = more && bucket.profileId===profile.id && bucket.source===source && bucket.query===query;
     const offset = more ? bucket.items.length : 0;
     bucket.loading = true;
     $(page+'-search').disabled = true;
     $(page+'-more').disabled = true;
     $(page+'-catalog-note').textContent = `Caut pe ${source === 'modrinth' ? 'Modrinth' : 'CurseForge'} pentru Minecraft ${profile.base}${page === 'mods' ? ' / '+profile.loader : ''}...`;
     try {
-      const result = await run('searchContent', {source,kind:page === 'mods'?'mod':'resourcepack',profileId:profile.id,query,offset});
+      const result = await run('searchContent', {source,kind:page === 'mods'?'mod':page === 'shaders'?'shader':'resourcepack',profileId:profile.id,query,offset});
+      if (state.catalog[page] !== bucket || profileForPage(page)?.id !== profile.id || $(page+'-source').value !== source || $(page+'-query').value.trim() !== query) return;
       bucket.items = more ? bucket.items.concat(result.items) : result.items;
       bucket.total = result.total;
       bucket.profileId = profile.id; bucket.source=source; bucket.query=query;
       renderCatalog(page);
     } catch(error) {
-      $(page+'-catalog-note').textContent = '✕ ' + error.message;
       if (!more) { bucket.items=[]; bucket.total=0; renderCatalog(page); }
+      $(page+'-catalog-note').textContent = '✕ ' + error.message;
       toast(error.message, true);
     } finally { bucket.loading=false; $(page+'-search').disabled=false; $(page+'-more').disabled=false; }
   }
@@ -627,7 +649,19 @@
     const bucket=state.catalog[page];
     $(page+'-more').classList.toggle('hidden', !bucket.items.length || bucket.items.length >= bucket.total);
     $(page+'-catalog-note').textContent = bucket.items.length ? `${bucket.items.length} din ${bucket.total} proiecte pentru profilul selectat.` : 'Niciun proiect compatibil găsit. Încearcă alt cuvânt sau alt profil.';
-    $(page+'-results').innerHTML = bucket.items.length ? bucket.items.map((item,i) => `<article class="catalog-card"><div class="catalog-card-icon">${icon(page==='mods'?'puzzle':'image')}</div><div class="catalog-card-info"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.author || 'Autor necunoscut')} · ${Number(item.downloads || 0).toLocaleString('ro-RO')} descărcări</span><p>${escapeHtml(item.description || '')}</p></div><div class="catalog-card-actions"><button class="btn btn-primary catalog-install" data-index="${i}">${icon('download')} Instalează</button><button class="tiny-link catalog-official" data-index="${i}">Pagina oficială</button></div></article>`).join('') : '<div class="empty-state">Nu sunt rezultate pentru selecția actuală.</div>';
+    $(page+'-results').innerHTML = bucket.items.length ? bucket.items.map((item,i) => `<article class="catalog-card"><div class="catalog-card-icon">${icon(page==='mods'?'puzzle':page==='shaders'?'shader':'image')}</div><div class="catalog-card-info"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.author || 'Autor necunoscut')} · ${Number(item.downloads || 0).toLocaleString('ro-RO')} descărcări</span><p>${escapeHtml(item.description || '')}</p></div><div class="catalog-card-actions"><button class="btn btn-primary catalog-install" data-index="${i}">${icon('download')} Instalează</button><button class="tiny-link catalog-official" data-index="${i}">Pagina oficială</button></div></article>`).join('') : '<div class="empty-state">Nu sunt rezultate pentru selecția actuală.</div>';
+    // Assign URLs through DOM properties, not interpolated HTML. The fallback stays visible on error.
+    $(page+'-results').querySelectorAll('.catalog-card-icon').forEach((slot,i)=>{
+      const item=bucket.items[i];
+      if(!item?.iconUrl)return;
+      let url;try{url=new URL(item.iconUrl);}catch{return;}
+      const hosts=item.source==='modrinth'?['cdn.modrinth.com']:['media.forgecdn.net','mediafilez.forgecdn.net','mediafiles.forgecdn.net','edge.forgecdn.net'];
+      if(url.protocol!=='https:'||url.username||url.password||url.port||!hosts.includes(url.hostname))return;
+      const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+      img.addEventListener('load',()=>slot.classList.add('has-project-art'),{once:true});
+      img.addEventListener('error',()=>{img.remove();slot.classList.remove('has-project-art');},{once:true});
+      slot.append(img);img.src=url.href;
+    });
   }
   async function installCatalogItem(page, index, button) {
     const bucket=state.catalog[page], item=bucket.items[index];
@@ -638,11 +672,11 @@
     try {
       const result=await run('installContent',{source:item.source,kind:item.kind,id:item.id,profileId:profile.id});
       toast(`${result.title || item.title}: ${result.files.length} fișier(e) instalate.`);
-      if (page === 'mods') await refreshMods(); else await refreshTextures();
+      if (page === 'mods') await refreshMods(); else if(page === 'shaders') await refreshShaders(); else await refreshTextures();
     } catch(error) { toast(error.message, true); $(page+'-catalog-note').textContent='✕ '+error.message; }
     finally { if(button) {button.disabled=false;button.innerHTML=`${icon('download')} Instalează`;} await task(updateState); }
   }
-  for (const page of ['mods','textures']) {
+  for (const page of ['mods','textures','shaders']) {
     bind(page+'-search','click',()=>searchCatalog(page));
     bind(page+'-query','keydown',event=>{ if(event.key==='Enter') searchCatalog(page); });
     bind(page+'-more','click',()=>searchCatalog(page,true));
@@ -656,6 +690,7 @@
         if(item) task(()=>run('openExternal',item.url));
       }
     });
+    if(page==='shaders') continue;
     bind(page+'-open-cf','click',() => task(()=>run('openExternal', page === 'mods' ? 'https://www.curseforge.com/minecraft/mc-mods' : 'https://www.curseforge.com/minecraft/texture-packs')));
     bind(page+'-save-key','click', async () => {
       const key=$(page+'-cf-key').value.trim();
@@ -760,7 +795,10 @@
   bind('download-center-open','click',()=>{renderDownloads();$('download-center').showModal();});
   bind('download-center-close','click',()=>$('download-center').close());
   bind('dc-clear','click',()=>{downloads.history=[];renderDownloads();});
-  bind('play-button','click',() => startGame(false));
+  bind('play-button','click',() => {
+    if ($('play-button').dataset.playState === 'missing') { switchPage('versions'); return; }
+    if ($('play-button').dataset.playState === 'ready') return startGame(false);
+  });
   bind('hero-launch','click',() => $('promo-join').click());
   bind('promo-join','click',() => {
     if (!state.settings.serverHost) { switchPage('servers'); toast('Completează adresa serverului pentru conectarea directă.'); return; }
@@ -886,17 +924,18 @@
     values.forEach((v,i)=>{if(v===null){started=false;return;}const x=i*w/29,y=h-2-v*(h-4)/100;if(started)c.lineTo(x,y);else c.moveTo(x,y);started=true;});c.stroke();
   }
   async function refreshMeter(){
-    if(state.page!=='performance'||!backend||document.hidden||meterBusy)return;
-    meterBusy=true;try{const m=await run('systemMeter');if(state.page!=='performance')return;
+    if(!backend||document.hidden||meterBusy)return;
+    meterBusy=true;try{const m=await run('systemMeter');eclipse.meter(m);if(state.page!=='performance')return;
       for(const key of ['cpu','ram']){const value=Number.isFinite(m[key])?Math.max(0,Math.min(100,m[key])):null;$("meter-"+key).textContent=value===null?'—':value+'%';const bar=$("meter-"+key+'-bar');if(value===null)bar.removeAttribute('value');else bar.value=value;meterHistory[key].push(value);if(meterHistory[key].length>30)meterHistory[key].shift();chart($("meter-"+key+'-chart'),meterHistory[key]);}
       $('meter-status').textContent='● LIVE · 2 s';$('meter-detail').textContent=`RAM ${(m.usedMB/1024).toFixed(1)} / ${(m.totalMB/1024).toFixed(1)} GB`; $('meter-launcher').textContent=m.launcherMB+' MB';
-    }catch(err){$('meter-status').textContent='Indisponibil';$('meter-detail').textContent=err.message;for(const key of ['cpu','ram']){$(`meter-${key}`).textContent='—';$(`meter-${key}-bar`).removeAttribute('value');} $('meter-launcher').textContent='—';}finally{meterBusy=false;}
+    }catch(err){eclipse.meter(null);$('meter-status').textContent='Indisponibil';$('meter-detail').textContent=err.message;for(const key of ['cpu','ram']){$(`meter-${key}`).textContent='—';$(`meter-${key}-bar`).removeAttribute('value');} $('meter-launcher').textContent='—';}finally{meterBusy=false;}
   }
   function showDialog(id){const target=$(id);document.querySelectorAll('dialog[open]').forEach(d=>{if(d!==target)d.close();});if(!target.open)target.showModal();}
   function renderUpdate(r){
     if(!r)return;
+    eclipse.update(r);
     $('update-current').textContent='v'+r.current;$('update-latest').textContent=r.latest?'v'+r.latest:'—';$('update-hero').dataset.status=r.status;
-    const statuses={idle:['NEVERIFICAT','Verifică dacă există o versiune nouă.','Canal GitHub Releases · stabil'],checking:['VERIFICARE','Caut versiuni stabile…','Conectare la canalul oficial GitHub'],available:['ACTUALIZARE DISPONIBILĂ','O nouă versiune este disponibilă.','Instalează aplicația din GitHub Releases pentru actualizări automate.'],current:['ACTUALIZAT','Folosești o versiune actuală.','Nu există o versiune stabilă mai nouă.'],unavailable:['CANAL INDISPONIBIL','Nicio versiune stabilă publicată sau accesibilă.','Verifică publicarea unei versiuni.'],'no-installer':['PUBLICARE INCOMPLETĂ','Versiune nouă fără setup.','Instalatorul nu este disponibil în release.'],'manual-only':['METADATE LIPSĂ','Actualizare disponibilă manual.','Lipsește latest.yml sau instalatorul NSIS.'],downloading:['DESCĂRCARE','Descarc actualizarea…','Verificarea integrității este gestionată de motorul de actualizare.'],downloaded:['GATA DE INSTALARE','Actualizarea a fost descărcată.','Repornește launcherul pentru instalare; închide Minecraft înainte.'],installing:['INSTALARE','Se pregătește repornirea…','Nu întrerupe instalarea.'],error:['EROARE','Actualizarea nu a reușit.',r.error||'Încearcă din nou.']};
+    const statuses={idle:['NEVERIFICAT','Verifică dacă există o versiune nouă.','Canal GitHub Releases · stabil'],checking:['VERIFICARE','Caut versiuni stabile…','Conectare la canalul oficial GitHub'],available:['ACTUALIZARE DISPONIBILĂ','O nouă versiune este disponibilă.','Instalează aplicația din GitHub Releases pentru actualizări automate.'],current:['CANAL STABIL','Nu există o versiune stabilă mai nouă.','Folosești cea mai recentă versiune publicată.'],unavailable:['CANAL INDISPONIBIL','Nicio versiune stabilă publicată sau accesibilă.','Verifică publicarea unei versiuni.'],'no-installer':['PUBLICARE INCOMPLETĂ','Versiune nouă fără setup.','Instalatorul nu este disponibil în release.'],'manual-only':['METADATE LIPSĂ','Actualizare disponibilă manual.','Lipsește latest.yml sau instalatorul NSIS.'],downloading:['DESCĂRCARE','Descarc actualizarea…','Verificarea integrității este gestionată de motorul de actualizare.'],downloaded:['GATA DE INSTALARE','Actualizarea a fost descărcată.','Repornește launcherul pentru instalare; închide Minecraft înainte.'],installing:['INSTALARE','Se pregătește repornirea…','Nu întrerupe instalarea.'],error:['EROARE','Actualizarea nu a reușit.',r.error||'Încearcă din nou.']};
     const [label,title,detail]=statuses[r.status]||statuses.unavailable;$('update-state').textContent=label;$('update-message').textContent=title;$('update-detail').textContent=detail;
     $('update-dot').hidden=!['available','manual-only','downloading','downloaded'].includes(r.status);$('update-notes').textContent=r.notes||'';$('update-notes').hidden=!r.notes;
     $('update-progress').hidden=!['downloading','downloaded'].includes(r.status);$('update-percent').value=r.percent||0;$('update-transfer').textContent=Math.round(r.percent||0)+'%'+(r.status==='downloading'?' · '+formatBytes(r.bytesPerSecond)+'/s · '+formatBytes(r.transferred)+' / '+formatBytes(r.total):' · Descărcare finalizată');
@@ -908,7 +947,7 @@
     try{const r=await run('checkUpdate');renderUpdate(r);if(background&&['available','manual-only'].includes(r.status)&&checkedVersion!==r.latest){checkedVersion=r.latest;toast('AstralNetwork v'+r.latest+' este disponibil.');}}
     catch(err){renderUpdate({status:'error',current:$('update-current').textContent.replace(/^v/,''),error:err.message});}finally{updateBusy=false;}
   }
-  const commands=[['Acasă','Pagina principală','home','home'],['Cont Minecraft','Autentificare și profil','account','user'],['Skin Studio','Personaj 3D, skin-uri','skins','shirt'],['Versiuni','Instalează Minecraft','versions','box'],['Moduri','Modrinth, CurseForge','mods','puzzle'],['Texturi','Pachete de resurse','textures','image'],['Servere','Conectare la server','servers','server'],['Performanță','CPU, RAM, optimizare','performance','bolt'],['Theme Studio','Aspect, culori, fundal','appearance','palette'],['Setări','Java, memorie, rezoluție','settings','settings'],['Download Center','Descărcări și istoric','download-center','download'],['Update Center','Actualizări și versiuni','update-center','refresh'],['Instalează Java','Deschide setările Java','java','download']];
+  const commands=[['Acasă','Pagina principală','home','home'],['Cont Minecraft','Autentificare și profil','account','user'],['Skin Studio','Personaj 3D, skin-uri','skins','shirt'],['Versiuni','Instalează Minecraft','versions','box'],['Moduri','Modrinth, CurseForge','mods','puzzle'],['Texturi','Pachete de resurse','textures','image'],['Shadere','Pachete Modrinth','shaders','shader'],['Servere','Conectare la server','servers','server'],['Performanță','CPU, RAM, optimizare','performance','bolt'],['Theme Studio','Aspect, culori, fundal','appearance','palette'],['Setări','Java, memorie, rezoluție','settings','settings'],['Download Center','Descărcări și istoric','download-center','download'],['Update Center','Actualizări și versiuni','update-center','refresh'],['Instalează Java','Deschide setările Java','java','download']];
   let commandIndex=0,filteredCommands=[];
   const normalizeCommand=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function renderCommands(){const q=normalizeCommand($('command-query').value.trim());filteredCommands=commands.filter(c=>normalizeCommand(c.slice(0,3).join(' ')).includes(q));commandIndex=Math.max(0,Math.min(commandIndex,filteredCommands.length-1));const box=$('command-results');box.replaceChildren();if(!filteredCommands.length){const p=document.createElement('p');p.className='hint';p.textContent='Nicio comandă găsită.';box.append(p);}filteredCommands.forEach(([title,desc,target,ic],i)=>{const b=document.createElement('button');b.type='button';b.className='command-row'+(i===commandIndex?' selected':'');b.dataset.index=i;b.innerHTML=icon(ic)+'<span><strong>'+escapeHtml(title)+'</strong><small>'+escapeHtml(desc)+'</small></span><span>↵</span>';b.addEventListener('click',()=>executeCommand(i));box.append(b);});}
@@ -925,12 +964,12 @@
   bind('studio-opacity','change',e=>savePreference('panelOpacity',Number(e.target.value),e.target).then(renderAppearance));
   bind('studio-reset','click',async()=>{const result=await task(()=>run('saveSettings',{theme:'astral',accentStyle:'theme',backgroundStyle:'nebula',panelOpacity:90,motionSpeed:'normal',animatedBackground:true,premiumEffects:true,reduceMotion:false}));if(result){state.settings=result;renderAppearance();toast('Theme Studio resetat.');}});
   bind('skin-left','click',()=>skinViewer.rotate(-.4));bind('skin-right','click',()=>skinViewer.rotate(.4));bind('skin-spin','click',()=>skinViewer.setSpin(!skinViewer.spinning));bind('skin-reset','click',()=>skinViewer.reset());
-  document.addEventListener('visibilitychange',()=>{skinViewer.schedule();if(!document.hidden&&state.page==='performance')refreshMeter();});
+  document.addEventListener('visibilitychange',()=>{skinViewer.schedule();if(!document.hidden)refreshMeter();});
   setInterval(refreshMeter,2000);
   async function boot() {
     if (!backend) {
-      $('status-minecraft-text').textContent = 'Previzualizare interfață';
-      $('status-java-text').textContent = 'Disponibil în Electron';
+      $('status-minecraft-text').textContent = 'Preview';
+      $('status-java-text').textContent = 'Nedisponibil';
       $('progress-text').textContent = 'Mod previzualizare · rulează npm start';
       state.versions = [{ id:'1.21.8',type:'release' },{ id:'1.20.1',type:'release' }];
       render();
@@ -947,6 +986,7 @@
       backend.subscribe('progress', progress);
       backend.subscribe('log', data => { state.logs.push(String(data)); if(state.logs.length>180) state.logs.shift(); renderLogs(); });
     }
+    refreshMeter();
     if(state.settings.updateCheckOnStart)checkUpdate(true);
     loadVersions();
     refreshJava();
@@ -954,6 +994,7 @@
     refreshCurseforgeStatus();
   }
   if (typeof osReducedMotion.addEventListener === 'function') osReducedMotion.addEventListener('change', applyAppearance);
+  eclipse.init({page:switchPage,dialog:showDialog,motion:visualEffectsEnabled,save:async(key,value,control)=>{if(!backend){state.settings={...state.settings,[key]:value};renderAppearance();return;}await savePreference(key,value,control);renderAppearance();}});
   renderDownloads();
   boot();
 })();

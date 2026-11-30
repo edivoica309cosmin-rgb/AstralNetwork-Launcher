@@ -1,6 +1,6 @@
 {
   "name": "astralnetwork-launcher",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "description": "AstralNetwork Launcher - Minecraft Java Edition desktop launcher",
   "main": "src/main/main.js",
   "author": "AstralNetwork",
@@ -8,7 +8,7 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "check": "node --check src/main/main.js && node --check src/main/engine.js && node --check src/main/asset-repair.js && node --check src/main/store.js && node --check src/renderer/app.js && node --check src/main/preload.js && node --check src/main/window-layout.js && node --check src/main/java-runtime.js && node --check src/main/skin-manager.js && node --check src/main/content-catalog.js && node --check src/main/data-directory.js && node --check src/main/desktop-features.js && node --check src/main/performance.js && node --check src/main/discord-activity.js && node --check setup/main.cjs && node --check setup/preload.cjs && node --check setup/renderer.js && node --check scripts/prepare-modern-setup.cjs && node --check setup-builder.config.cjs && node --check scripts/build-nsis.cjs && node --check setup/install-path.cjs && node --check src/main/update-center.js && node --check src/main/system-meter.js && node --check src/renderer/skin3d.js && node --check src/main/auto-update.js",
+    "check": "node --check src/main/main.js && node --check src/main/engine.js && node --check src/main/asset-repair.js && node --check src/main/store.js && node --check src/renderer/app.js && node --check src/main/preload.js && node --check src/main/window-layout.js && node --check src/main/java-runtime.js && node --check src/main/skin-manager.js && node --check src/main/content-catalog.js && node --check src/main/data-directory.js && node --check src/main/desktop-features.js && node --check src/main/performance.js && node --check src/main/discord-activity.js && node --check setup/main.cjs && node --check setup/preload.cjs && node --check setup/renderer.js && node --check scripts/prepare-modern-setup.cjs && node --check setup-builder.config.cjs && node --check scripts/build-nsis.cjs && node --check setup/install-path.cjs && node --check src/main/update-center.js && node --check src/main/system-meter.js && node --check src/renderer/skin3d.js && node --check src/main/auto-update.js && node --check src/renderer/eclipse.js",
     "dist:win": "node scripts/build-nsis.cjs",
     "dist:portable": "electron-builder --win portable",
     "test": "node --test tests/*.test.js",

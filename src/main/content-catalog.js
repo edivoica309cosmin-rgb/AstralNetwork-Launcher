@@ -12,13 +12,22 @@ const CURSEFORGE = 'https://api.curseforge.com/v1';
 const USER_AGENT = 'AstralNetworkLauncher/1.4.0 (Minecraft desktop launcher)';
 const MAX_SIZE = 250 * 1024 * 1024;
 const SOURCE = new Set(['modrinth', 'curseforge']);
-const TYPE = new Set(['mod', 'resourcepack']);
+const TYPE = new Set(['mod', 'resourcepack', 'shader']);
+const SHADER_LOADERS = {optifine:['optifine'],fabric:['iris'],forge:['iris','oculus','optifine'],neoforge:['iris']};
+function shaderLoaders(profile) { return Object.hasOwn(SHADER_LOADERS, profile.loader) ? SHADER_LOADERS[profile.loader] : []; }
+function projectIcon(value, source) {
+  try { const u = new URL(value);
+    const hosts = source === 'modrinth' ? ['cdn.modrinth.com'] : ['media.forgecdn.net','mediafilez.forgecdn.net','mediafiles.forgecdn.net','edge.forgecdn.net'];
+    return u.protocol === 'https:' && !u.username && !u.password && !u.port && hosts.includes(u.hostname) ? u.href : '';
+  } catch { return ''; }
+}
 const LOADER = new Set(['fabric', 'forge', 'neoforge']);
 
 function ensureProfile(profile, kind) {
   if (!profile || typeof profile.base !== 'string' || !/^\d[\w.\-]*$/.test(profile.base)) throw new Error('Profil Minecraft invalid.');
   if (!TYPE.has(kind)) throw new Error('Tip de conținut invalid.');
   if (kind === 'mod' && !LOADER.has(profile.loader)) throw new Error('Pentru moduri alege un profil Fabric, Forge sau NeoForge, nu Vanilla/OptiFine.');
+  if (kind === 'shader' && !shaderLoaders(profile).length) throw new Error('Shaderele necesită un profil OptiFine sau Fabric/Forge/NeoForge cu motor de shadere compatibil.');
   return profile;
 }
 function safeName(name, kind) {
@@ -31,6 +40,7 @@ function safeName(name, kind) {
 }
 function validateSource(source, kind, id) {
   if (!SOURCE.has(source) || !TYPE.has(kind)) throw new Error('Sursă sau categorie invalidă.');
+  if (kind === 'shader' && source !== 'modrinth') throw new Error('Shaderele sunt disponibile numai prin Modrinth.');
   if (source === 'modrinth' && !/^[\w-]{2,80}$/.test(String(id))) throw new Error('ID Modrinth invalid.');
   if (source === 'curseforge' && (!Number.isSafeInteger(Number(id)) || Number(id) <= 0)) throw new Error('ID CurseForge invalid.');
 }
@@ -38,6 +48,7 @@ function modrinthSearchURL({ query, kind, profile, offset = 0 }) {
   ensureProfile(profile, kind);
   const facets = [[`project_type:${kind}`], [`versions:${profile.base}`]];
   if (kind === 'mod') facets.push([`categories:${profile.loader}`]);
+  if (kind === 'shader') facets.push(shaderLoaders(profile).map(loader => `categories:${loader}`));
   const url = new URL(`${MODRINTH}/search`);
   url.searchParams.set('query', String(query || '').slice(0, 90));
   url.searchParams.set('facets', JSON.stringify(facets));
@@ -48,6 +59,7 @@ function modrinthSearchURL({ query, kind, profile, offset = 0 }) {
 }
 function cfSearchURL({ query, kind, profile, offset = 0 }) {
   ensureProfile(profile, kind);
+  if (kind === 'shader') throw new Error('Shaderele sunt disponibile numai prin Modrinth.');
   const url = new URL(`${CURSEFORGE}/mods/search`);
   url.searchParams.set('gameId', '432');
   url.searchParams.set('classId', kind === 'mod' ? '6' : '12');
@@ -74,7 +86,7 @@ async function streamedSha256(filename) {
 }
 function selectModrinthVersion(versions, profile, kind) {
   const valid = (Array.isArray(versions) ? versions : []).filter(v => Array.isArray(v.game_versions) && v.game_versions.includes(profile.base)
-    && Array.isArray(v.loaders) && (kind === 'mod' ? v.loaders.includes(profile.loader) : v.loaders.includes('minecraft'))
+    && Array.isArray(v.loaders) && (kind === 'mod' ? v.loaders.includes(profile.loader) : kind === 'shader' ? shaderLoaders(profile).some(loader=>v.loaders.includes(loader)) : v.loaders.includes('minecraft'))
     && Array.isArray(v.files) && v.files.length);
   valid.sort((a, b) => (a.version_type === 'release' ? -1 : 0) - (b.version_type === 'release' ? -1 : 0) || Date.parse(b.date_published || 0) - Date.parse(a.date_published || 0));
   return valid[0];
@@ -167,14 +179,14 @@ class ContentCatalog {
     const profile = ensureProfile(this.profile(profileId), kind);
     if (source === 'modrinth') {
       const result = await this.json(modrinthSearchURL({ query, kind, profile, offset }).href, source);
-      return { items: (result.hits || []).map(p => ({ id:p.project_id, title:p.title, description:p.description || '', author:p.author || '', downloads:p.downloads || 0,
+      return { items: (result.hits || []).map(p => ({ id:p.project_id, title:p.title, description:p.description || '', author:p.author || '', downloads:p.downloads || 0, iconUrl:projectIcon(p.icon_url,source),
         url:`https://modrinth.com/${kind}/${encodeURIComponent(p.slug || p.project_id)}`, source, kind })), total:result.total_hits || 0 };
     }
     const result = await this.json(cfSearchURL({ query, kind, profile, offset }).href, source);
-    return { items: (result.data || []).map(p => ({ id:p.id, title:p.name, description:p.summary || '', author:p.authors?.[0]?.name || '', downloads:p.downloadCount || 0,
+    return { items: (result.data || []).map(p => ({ id:p.id, title:p.name, description:p.summary || '', author:p.authors?.[0]?.name || '', downloads:p.downloadCount || 0, iconUrl:projectIcon(p.logo?.thumbnailUrl || p.logo?.url,source),
       url:p.links?.websiteUrl || `https://www.curseforge.com/minecraft/${kind === 'mod' ? 'mc-mods' : 'texture-packs'}/${encodeURIComponent(p.slug || p.id)}`, source, kind })), total:result.pagination?.totalCount || 0 };
   }
-  outputDir(profile, kind) { return path.join(this.root, 'instances', profile.id, kind === 'mod' ? 'mods' : 'resourcepacks'); }
+  outputDir(profile, kind) { return path.join(this.root, 'instances', profile.id, kind === 'mod' ? 'mods' : kind === 'shader' ? 'shaderpacks' : 'resourcepacks'); }
   async install({ source, kind, profileId, id }) {
     validateSource(source, kind, id);
     const profile = ensureProfile(this.profile(profileId), kind);
@@ -190,10 +202,10 @@ class ContentCatalog {
     if (project.project_type !== kind) throw new Error('Proiectul Modrinth are alt tip decât cel selectat.');
     const url = new URL(`${MODRINTH}/project/${encodeURIComponent(id)}/version`);
     url.searchParams.set('game_versions', JSON.stringify([profile.base]));
-    url.searchParams.set('loaders', JSON.stringify([kind === 'mod' ? profile.loader : 'minecraft']));
+    url.searchParams.set('loaders', JSON.stringify(kind === 'shader' ? shaderLoaders(profile) : [kind === 'mod' ? profile.loader : 'minecraft']));
     url.searchParams.set('include_changelog', 'false');
     const version = selectModrinthVersion(await this.json(url.href, 'modrinth'), profile, kind);
-    if (!version) throw new Error(`Nu există ${project.title || 'acest proiect'} pentru Minecraft ${profile.base} (${kind === 'mod' ? profile.loader : 'resourcepack'}).`);
+    if (!version) throw new Error(`Nu există ${project.title || 'acest proiect'} pentru Minecraft ${profile.base} (${kind === 'mod' ? profile.loader : kind === 'shader' ? 'shader' : 'resourcepack'}).`);
     const installed = [];
     for (const dep of version.dependencies || []) {
       if (dep.dependency_type !== 'required' || kind !== 'mod') continue;
@@ -248,4 +260,4 @@ class ContentCatalog {
   }
 }
 
-module.exports = { ContentCatalog, ensureProfile, safeName, modrinthSearchURL, cfSearchURL, selectModrinthVersion, chooseCurseForgeFile, verifiedDownload, isHostAllowed };
+module.exports = { ContentCatalog, projectIcon, shaderLoaders, ensureProfile, safeName, modrinthSearchURL, cfSearchURL, selectModrinthVersion, chooseCurseForgeFile, verifiedDownload, isHostAllowed };

@@ -2,10 +2,10 @@
 chcp 65001 >nul
 setlocal EnableExtensions
 cd /d "%~dp0"
-title AstralNetwork Launcher v1.3.5 - Instalare si pornire
+title AstralNetwork Launcher v1.4.8 ECLIPSE EXPERIENCE - Instalare si pornire
 
 echo ==============================================
-echo  ASTRALNETWORK v1.3.5 - PORNIRE
+echo  ASTRALNETWORK v1.4.8 ECLIPSE EXPERIENCE - PORNIRE
 echo ==============================================
 echo.
 if not exist ".astral-npm-lock-v2" goto install

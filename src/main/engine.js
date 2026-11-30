@@ -762,6 +762,23 @@ class Engine {
       throw error;
     } finally { this.busy = false; this.emit('state', this.state()); }
   }
+  async shaders(id) {
+    const dir = path.join(this.gameFolder(this.profile(id)), 'shaderpacks');
+    await fsp.mkdir(dir, { recursive: true });
+    return (await fsp.readdir(dir, { withFileTypes: true })).filter(e => e.isFile() && /\.zip$/i.test(e.name)).map(e => e.name).sort();
+  }
+  async removeShader(id, file) {
+    if (typeof file !== 'string' || path.basename(file) !== file || /[\\/]/.test(file) || !/\.zip$/i.test(file)) throw new Error('Fișier shader invalid.');
+    await fsp.unlink(path.join(this.gameFolder(this.profile(id)), 'shaderpacks', file));
+    return this.shaders(id);
+  }
+  async openShadersFolder(id) {
+    const dir = path.join(this.gameFolder(this.profile(id)), 'shaderpacks');
+    await fsp.mkdir(dir, { recursive: true });
+    const error = await shell.openPath(dir);
+    if (error) throw new Error(error);
+    return true;
+  }
   async textures(id) {
     const dir = path.join(this.gameFolder(this.profile(id)), 'resourcepacks');
     await fsp.mkdir(dir, { recursive: true });

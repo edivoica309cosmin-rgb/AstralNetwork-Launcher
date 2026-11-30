@@ -108,3 +108,44 @@ test('Refuză fișiere corupte, nu lasă descărcări parțiale',async()=>{
     await assert.rejects(verifiedDownload({fetcher:async()=>download(),url:'https://bad.example/file.jar',destDir:root,filename:'bad.jar',source:'modrinth'}),/CDN/);
   } finally {await fs.rm(root,{recursive:true,force:true});}
 });
+
+test('Preview 10: icons use provider URLs only, including the actual search result',async()=>{
+  const {projectIcon}=require('../src/main/content-catalog');
+  const mr='https://cdn.modrinth.com/data/example/icon.webp';
+  const cf='https://media.forgecdn.net/avatars/123/456.png';
+  assert.equal(projectIcon(mr,'modrinth'),mr);assert.equal(projectIcon(cf,'curseforge'),cf);
+  for(const unsafe of ['javascript:alert(1)','http://cdn.modrinth.com/x','https://cdn.modrinth.com.evil.test/a','https://user@cdn.modrinth.com/x','https://cdn.modrinth.com:444/x',null])assert.equal(projectIcon(unsafe,'modrinth'),'');
+  const fetcher=async url=>new URL(url).hostname==='api.modrinth.com'?http({hits:[{project_id:'test',title:'Test',icon_url:mr}],total_hits:1}):http({data:[{id:12,name:'Test',logo:{thumbnailUrl:cf}}],pagination:{totalCount:1}});
+  const c=new ContentCatalog({root:os.tmpdir(),profile:()=>P,fetcher,key:()=> 'test'});
+  for(const kind of ['mod','resourcepack','shader'])assert.equal((await c.search({source:'modrinth',kind,profileId:P.id})).items[0].iconUrl,mr);
+  for(const kind of ['mod','resourcepack'])assert.equal((await c.search({source:'curseforge',kind,profileId:P.id})).items[0].iconUrl,cf);
+});
+test('Preview 10: shaders use project type, version and rendering loader, install ZIP to shaderpacks only',async()=>{
+  const root=await fs.mkdtemp(path.join(os.tmpdir(),'astral-shader-'));
+  const calls=[];
+  const fetcher=async url=>{
+    const u=new URL(url);calls.push(u);
+    if(u.hostname==='cdn.modrinth.com')return download();
+    if(u.pathname==='/v2/search')return http({total_hits:1,hits:[{project_id:'shader-A',title:'Shader',slug:'shader-a'}]});
+    if(u.pathname==='/v2/project/shader-A')return http({project_type:'shader',title:'Shader'});
+    if(u.pathname==='/v2/project/shader-A/version')return http([
+      {game_versions:['1.21.8'],loaders:['optifine'],files:[{filename:'wrong.zip',url:'https://cdn.modrinth.com/wrong.zip'}]},
+      {game_versions:['1.21.7'],loaders:['iris'],files:[{filename:'old.zip',url:'https://cdn.modrinth.com/old.zip'}]},
+      {game_versions:['1.21.8'],loaders:['iris'],files:[{filename:'correct.zip',url:'https://cdn.modrinth.com/correct.zip',hashes:{sha512},size:BUFFER.length}]}]);
+    throw Error(u.href);
+  };
+  try{
+    const c=new ContentCatalog({root,profile:()=>P,fetcher});
+    const items=await c.search({source:'modrinth',kind:'shader',profileId:P.id});
+    assert.deepEqual(JSON.parse(calls[0].searchParams.get('facets')),[['project_type:shader'],['versions:1.21.8'],['categories:iris']]);
+    assert.equal(items.items[0].url,'https://modrinth.com/shader/shader-a');
+    assert.deepEqual((await c.install({source:'modrinth',kind:'shader',profileId:P.id,id:'shader-A'})).files,['correct.zip']);
+    assert.deepEqual(await fs.readdir(path.join(root,'instances',P.id)),['shaderpacks']);
+    assert.deepEqual(await fs.readdir(path.join(root,'instances',P.id,'shaderpacks')),['correct.zip']);
+    assert.deepEqual(JSON.parse(calls.find(u=>u.pathname.endsWith('/version')).searchParams.get('loaders')),['iris']);
+    await assert.rejects(c.search({source:'curseforge',kind:'shader',profileId:P.id}),/numai prin Modrinth/);
+    assert.throws(()=>ensureProfile({...P,loader:'vanilla'},'shader'),/motor de shadere/);
+    assert.throws(()=>ensureProfile({...P,loader:'constructor'},'shader'),/motor de shadere/);
+    assert.deepEqual(JSON.parse(modrinthSearchURL({kind:'shader',profile:{...P,loader:'optifine'}}).searchParams.get('facets')).at(-1),['categories:optifine']);
+  }finally{await fs.rm(root,{recursive:true,force:true});}
+});

@@ -24,6 +24,6 @@ test('The original no-scroll Home, Discord and Java engines remain included',()=
   assert.match(html,/home-no-scroll\.css/);
   assert.match(html,/discord-premium\.css/);
   assert.match(html,/Performance Mode/);
-  assert.match(html,/Launcher v1\.4\.7/);
+  assert.match(html,/Launcher v1\.4\.8/);
   assert.match(read('src/main/main.js'),/installJava/);
 });

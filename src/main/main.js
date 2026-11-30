@@ -99,6 +99,7 @@ function pingHost(host, port) {
 }
 
 app.whenReady().then(() => {
+  // Stable channel: keep the existing 1.4.7 profiles and settings.
   app.setPath('userData', chooseDataDirectory(app.getPath('appData'), app.getPath('userData')));
   store = new Store();
   engine = new Engine(store, send);
@@ -151,6 +152,9 @@ app.whenReady().then(() => {
   handler('launch', options => engine.launchProfile(options));
   handler('mods', id => engine.mods(id));
   handler('textures', id => engine.textures(id));
+  handler('shaders', id => engine.shaders(id));
+  handler('remove-shader', (id, file) => engine.removeShader(id, file));
+  handler('open-shaders', id => engine.openShadersFolder(id));
   handler('remove-texture', (id, filename) => engine.removeTexture(id, filename));
   handler('curseforge-status', () => engine.curseForgeStatus());
   handler('set-curseforge-key', key => engine.setCurseForgeKey(key));

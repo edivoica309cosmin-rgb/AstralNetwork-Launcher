@@ -128,3 +128,7 @@ Pentru configurarea imaginii din Discord Rich Presence și construirea unui inst
 ## 1.4.7 – Skin Update
 
 Vezi [SKIN-UPDATE-v1.4.7.md](SKIN-UPDATE-v1.4.7.md) pentru aplicarea skin-urilor și limitările profilurilor Offline.
+
+## Eclipse Experience 1.4.8 – canal stabil
+
+Interfața validată în Preview 10, Dynamic Island, Control Center, fundaluri animate, Sound Studio, imagini Modrinth/CurseForge și catalog Shadere Modrinth. Sunt păstrate datele canalului 1.4.7, identificatorul NSIS și Auto Update. Datele experimentale rămân separate și nu sunt șterse. Publicarea se face cu tagul `v1.4.8`; GitHub Actions produce setup-urile, `latest.yml`, blockmap și SHA256SUMS. Vezi [ECLIPSE-RELEASE-v1.4.8.md](ECLIPSE-RELEASE-v1.4.8.md).

@@ -14,6 +14,10 @@ const DEFAULTS = Object.freeze({
   panelOpacity: 90,
   motionSpeed: 'normal',
   updateCheckOnStart: true,
+  eclipseWallpaper: 'eclipse',
+  eclipseSound: false,
+  eclipseVolume: 30,
+  eclipseInteractive: true,
   animatedBackground: true,
   reduceMotion: false,
   premiumEffects: true,
@@ -77,8 +81,10 @@ class Store {
     for (const [key, choices] of Object.entries({accentStyle:['theme','violet','cyan','rose','emerald'],backgroundStyle:['nebula','grid','solid'],motionSpeed:['slow','normal','fast']})) {
       if (key in input) { if (!choices.includes(input[key])) throw new Error('Preferință vizuală invalidă.'); next[key]=input[key]; }
     }
+    if ('eclipseWallpaper' in input) { if (!['eclipse','aurora','still'].includes(input.eclipseWallpaper)) throw new Error('Fundal invalid.'); next.eclipseWallpaper=input.eclipseWallpaper; }
+    if ('eclipseVolume' in input) { if (!Number.isInteger(input.eclipseVolume)||input.eclipseVolume<0||input.eclipseVolume>100) throw new Error('Volum invalid.'); next.eclipseVolume=input.eclipseVolume; }
     if ('panelOpacity' in input) { if (!Number.isInteger(input.panelOpacity)||input.panelOpacity<55||input.panelOpacity>100) throw new Error('Opacitate invalidă.'); next.panelOpacity=input.panelOpacity; }
-    for (const flag of ['animatedBackground', 'reduceMotion', 'premiumEffects','updateCheckOnStart']) {
+    for (const flag of ['animatedBackground', 'reduceMotion', 'premiumEffects','updateCheckOnStart','eclipseSound','eclipseInteractive']) {
       if (flag in input) {
         if (typeof input[flag] !== 'boolean') throw new Error('Preferință vizuală invalidă.');
         next[flag] = input[flag];

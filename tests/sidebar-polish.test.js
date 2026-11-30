@@ -11,9 +11,9 @@ test('ultima foaie CSS rafinează meniul după toate celelalte stiluri', () => {
   assert.ok(position > html.indexOf('href="home-no-scroll.css"'));
   assert.ok(position > html.indexOf('href="premium-responsive.css"'));
 });
-test('meniul păstrează cele 10 destinații funcționale și ordinea lor', () => {
+test('meniul păstrează cele 11 destinații funcționale și ordinea lor', () => {
   const pages = [...html.matchAll(/class="nav-item(?: active)?" data-page="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(pages, ['home', 'account', 'skins', 'versions', 'mods', 'textures', 'servers', 'performance', 'appearance', 'settings']);
+  assert.deepEqual(pages, ['home', 'account', 'skins', 'versions', 'mods', 'textures', 'shaders', 'servers', 'performance', 'appearance', 'settings']);
   assert.match(html, /class="nav-divider" role="separator"/);
 });
 test('textul și pictogramele folosesc aceeași grilă inclusiv pentru Performanță', () => {
